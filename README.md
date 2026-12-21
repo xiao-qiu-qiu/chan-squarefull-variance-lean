@@ -36,7 +36,7 @@ The change of variables $t=\sqrt{x}$ turns the curved window into a translation 
 
 - For small $b$, truncate the Fourier series in mean square. A gcd constraint and spacing of reduced ratios control distinct frequencies. The diagonal gives $V$ by squarefree density and Parseval. [Fourier analysis](lean/src/ChanFourier.lean) · [Spacing](lean/src/ChanSpacing.lean) · [Diagonal](lean/src/ChanDiagonal.lean)
 - For large $b$, remove the continuous density on each dyadic block. On the logarithmic axis a fourfold integral rearranges into a pairing of two ratio counts. Cauchy–Schwarz reduces this to a periodic covariance calculation and a maximal bound over intervals of integers. [Block estimate](lean/src/ChanBlock.lean) · [Ratio estimate](lean/src/ChanRatio.lean) · [Maximal bound](lean/src/ChanMaximal.lean)
-- Sum the errors uniformly and transfer the weighted integral back to $x$. [Parameters](lean/src/ChanParameters.lean) · [Asymptotic](lean/src/ChanConjecture.lean) · [Change of variables](lean/src/ChanNative.lean)
+- Sum the errors uniformly and transfer the weighted integral back to $x$. [Parameters](lean/src/ChanParameters.lean) · [Asymptotic](lean/src/ChanConjecture.lean) · [Change of variables](lean/src/ChanWindow.lean)
 
 ## Offline kernel replay
 

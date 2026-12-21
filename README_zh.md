@@ -36,7 +36,7 @@ Chan 第二篇论文的定理 2 无条件证明至 $H\le X^{189/1046-2\varepsilo
 
 - 对小底数，在均方意义下截断 Fourier 级数，用最大公因数约束和既约分数的间距控制异频项。对角项结合平方自由数的密度和 Parseval 恒等式，给出常数 $V$。[傅里叶分析](lean/src/ChanFourier.lean) · [频率间距](lean/src/ChanSpacing.lean) · [对角项](lean/src/ChanDiagonal.lean)
 - 对大底数，先在各个二倍区间扣除连续密度。在对数轴上重排四重积分，得到两个比值计数的内积。再用 Cauchy–Schwarz 不等式，将问题归结为周期协方差和整数子区间上的极大值估计。[分块估计](lean/src/ChanBlock.lean) · [比值估计](lean/src/ChanRatio.lean) · [极大值估计](lean/src/ChanMaximal.lean)
-- 在整个参数范围内汇总误差，再把加权积分换回 $x$。[参数选择](lean/src/ChanParameters.lean) · [渐近式](lean/src/ChanConjecture.lean) · [变量代换](lean/src/ChanNative.lean)
+- 在整个参数范围内汇总误差，再把加权积分换回 $x$。[参数选择](lean/src/ChanParameters.lean) · [渐近式](lean/src/ChanConjecture.lean) · [变量代换](lean/src/ChanWindow.lean)
 
 ## 离线内核复验
 
