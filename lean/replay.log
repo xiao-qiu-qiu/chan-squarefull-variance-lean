@@ -1,0 +1,8 @@
+SHA-256 d80e94042b79749f89f45a5ca8391ed34b7fbcd14f398dace6f0c40ee4a21414
+397329527 bytes, 44506 theorem entries
+Targets Chan.solution, Chan.constant_positive, Chan.native_variance_integrable, Chan.sinc_integrand_integrable
+Proof dependencies Chan.chan_one, Chan.large_asymptotic, Chan.small_asymptotic, Chan.freq_inj, Chan.spacing_bound, Chan.variance_identity, Chan.K_tail, Chan.block_bound, Chan.ratio_bound, Chan.max_bound, Chan.diagonal_limit, Chan.small_kernel, Chan.native_of_core, Chan.fill_bound, Chan.count_formula
+Axioms Classical.choice, Quot.sound, propext
+Empty working directory, LEAN_PATH unset, leanchecker --from-export
+Lean default kernel accepts the solution
+leanchecker exit 0

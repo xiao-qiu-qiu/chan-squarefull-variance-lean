@@ -1,0 +1,47 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+-j1 -M6144 --tstack=65536 -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true
+PASS ChanDefs 9.9s
+PASS ChanArithmetic 10.3s
+PASS ChanBlockOps 10.7s
+PASS ChanDiagFourier 11.0s
+PASS ChanDiagKernel 11.5s
+PASS ChanDiagSieve 10.4s
+PASS ChanEnergy 12.6s
+PASS ChanFourierSeries 13.8s
+PASS ChanFourierWeight 12.6s
+PASS ChanMaxCov 12.1s
+PASS ChanNative 12.3s
+PASS ChanRatioIntegral 11.8s
+PASS ChanSpacingFreq 10.2s
+PASS ChanSpacingSum 11.1s
+PASS ChanDensity 12.1s
+PASS ChanBlockProfile 12.5s
+PASS ChanBlockWindow 12.8s
+PASS ChanDiagConstant 11.8s
+PASS ChanDiagDensity 12.5s
+PASS ChanDiagGrid 18.0s
+PASS ChanBands 13.7s
+PASS ChanContinuous 16.5s
+PASS ChanFourierApprox 17.6s
+PASS ChanMaxBlock 14.8s
+PASS ChanRatioDiscrete 14.2s
+PASS ChanSpacingPack 14.1s
+PASS ChanBlockRatio 15.8s
+PASS ChanDiagonal 15.2s
+PASS ChanBoxEstimate 15.7s
+PASS ChanWindow 15.0s
+PASS ChanFourierPairs 17.1s
+PASS ChanMaxMass 15.0s
+PASS ChanRatio 15.2s
+PASS ChanSpacing 14.7s
+PASS ChanBlock 14.0s
+PASS ChanChoice 12.5s
+PASS ChanFourier 13.6s
+PASS ChanMaxTree 12.0s
+PASS ChanFold 13.6s
+PASS ChanParameters 12.1s
+PASS ChanMaximal 12.2s
+PASS ChanConjecture 12.6s
+PASS ChanSolution 12.2s
+PASS Audit 11.0s

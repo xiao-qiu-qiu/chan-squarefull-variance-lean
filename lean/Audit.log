@@ -1,0 +1,1183 @@
+Chan.solution :
+  have count := fun (y : ℝ) => ↑{n ∈ Finset.Icc 1 ⌊y⌋₊ | ∀ (p : ℕ), Nat.Prime p → p ∣ n → p ^ 2 ∣ n}.card;
+  have Z := fun (s : ℝ) => (riemannZeta ↑s).re;
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (X : ℝ) in Filter.atTop,
+            ∀ (H : ℝ),
+              X ^ ε ≤ H →
+                H ≤ X ^ (1 / 4 - ε) →
+                  |(∫ (x : ℝ) in Set.Ioc X (2 * X),
+                              (count (x + 2 * √x * H + H ^ 2) - count x - Z (3 / 2) / Z 3 * H) ^ 2) /
+                            X /
+                          ((4 * Z (4 / 3) / (3 * Z 2) *
+                              ∫ (u : ℝ) in Set.Ioi 0, Real.sinc (Real.pi * u) ^ 2 * u ^ (1 / 3)) *
+                            H ^ (2 / 3)) -
+                        1| <
+                    δ
+'Chan.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chan.constant_positive :
+  have Z := fun (s : ℝ) => (riemannZeta ↑s).re;
+  0 < 4 * Z (4 / 3) / (3 * Z 2) * ∫ (u : ℝ) in Set.Ioi 0, Real.sinc (Real.pi * u) ^ 2 * u ^ (1 / 3)
+'Chan.constant_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chan.native_variance_integrable (X H : ℝ) :
+  have count := fun (y : ℝ) => ↑{n ∈ Finset.Icc 1 ⌊y⌋₊ | ∀ (p : ℕ), Nat.Prime p → p ∣ n → p ^ 2 ∣ n}.card;
+  have Z := fun (s : ℝ) => (riemannZeta ↑s).re;
+  MeasureTheory.IntegrableOn (fun (x : ℝ) => (count (x + 2 * √x * H + H ^ 2) - count x - Z (3 / 2) / Z 3 * H) ^ 2)
+    (Set.Ioc X (2 * X)) MeasureTheory.MeasureSpace.volume
+'Chan.native_variance_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chan.sinc_integrand_integrable :
+  MeasureTheory.IntegrableOn (fun (u : ℝ) => Real.sinc (Real.pi * u) ^ 2 * u ^ (1 / 3)) (Set.Ioi 0)
+    MeasureTheory.MeasureSpace.volume
+'Chan.sinc_integrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.F [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.initialSum [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.SpacingBound [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.squarefull [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.RatioBound [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.df [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.sf [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.BlockBound [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.D [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.K._proof_1 [propext]
+Declaration ChanDefs Chan.p32 [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.small [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.maxPrefix._proof_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.saw [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.diag [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.MaxBound [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.energy [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.instDecidableSquarefull [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.V [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.RatioBound._proof_1 [propext]
+Declaration ChanDefs Chan.K [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.Q [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.maxPrefix [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.V._proof_1 [propext]
+Declaration ChanDefs Chan.K._proof_2 [propext]
+Declaration ChanDefs Chan.MaxBound._proof_1 [propext]
+Declaration ChanDefs Chan.variance [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.BlockBound._proof_1 [propext]
+Declaration ChanDefs Chan.zeta [propext, Classical.choice, Quot.sound]
+Declaration ChanDefs Chan.ratio [propext, Classical.choice, Quot.sound]
+Audited ChanDefs (30 declarations)
+Declaration ChanArithmetic Chan.unique_square_factor._proof_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.valuation [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.p32_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.sf.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.p32_mono [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.Q.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.count_formula [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.unique_full._simp_1_1 []
+Declaration ChanArithmetic Chan.product_le_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.unique_square_factor [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.exists_full._proof_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.exists_full._proof_1_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.mem_sf._simp_1_3 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.unique_full [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.full_product [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.mem_sf [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.exists_full [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.full_product._proof_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.p32_pos [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.mem_sf._simp_1_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanArithmetic Chan.mem_sf._simp_1_4 [propext]
+Audited ChanArithmetic (21 declarations)
+Declaration ChanDensity _private.ChanDensity.0.Chan.v [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_mass._simp_1_3 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_mass._proof_1_4 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.u_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity Chan.K_tail [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.u_pos [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.u_total [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_total [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_mass._simp_1_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity Chan.K_tail._proof_1_1 [propext, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.u [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_drop [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_mass [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity Chan.zeta.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity Chan.zeta_eq [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.v_mass._simp_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDensity _private.ChanDensity.0.Chan.u.eq_1 [propext, Classical.choice, Quot.sound]
+Audited ChanDensity (19 declarations)
+Declaration ChanDiagSieve Chan.sf.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagSieve _private.ChanDiagSieve.0.Chan.Diagonal.square_dvd_iff._proof_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagSieve _private.ChanDiagSieve.0.Chan.Diagonal.square_dvd_iff [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagSieve _private.ChanDiagSieve.0.Chan.Diagonal.sum_multiples [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagSieve _private.ChanDiagSieve.0.Chan.Diagonal.squarefree_weight [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagSieve Chan.Diagonal.sum_sf_eq [propext, Classical.choice, Quot.sound]
+Audited ChanDiagSieve (6 declarations)
+Declaration ChanBands Chan.level_one [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.sum_tail_zero [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.rows_sub._simp_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.extend_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.rows_sub._simp_1_3 [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.band._proof_1 [propext]
+Declaration ChanBands Chan.band [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.width [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.part [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.rows_sub._proof_1_4 [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.levels.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.levels [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.level_harmonic [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.band_eq [propext, Classical.choice, Quot.sound]
+Declaration ChanBands Chan.level_width [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.rows_sub [propext, Classical.choice, Quot.sound]
+Declaration ChanBands _private.ChanBands.0.Chan.rows_sub._simp_1_2 [propext, Classical.choice, Quot.sound]
+Audited ChanBands (17 declarations)
+Declaration ChanEnergy Chan.avg_scale [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg_sub [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.const [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.sub [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy_scale [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.add [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy_perturb [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.scale [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.square [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg._proof_1 [propext]
+Declaration ChanEnergy Chan.avg [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg_add [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.sum [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy_le_of_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.Regular.wt [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.avg_mono [propext, Classical.choice, Quot.sound]
+Declaration ChanEnergy Chan.energy_sum [propext, Classical.choice, Quot.sound]
+Audited ChanEnergy (22 declarations)
+Declaration ChanContinuous Chan.fill_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.saw.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.Regular.on_Ioc [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.reg_box [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.reg_df [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.diffBox [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous _private.ChanContinuous.0.Chan.short_change [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.reg_fill [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.fill [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.saw_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.reg_small [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.fill._proof_1 [propext]
+Declaration ChanContinuous _private.ChanContinuous.0.Chan.dilation_change [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.Regular.interval [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.p32.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.df_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous _private.ChanContinuous.0.Chan.fill_meas [propext, Classical.choice, Quot.sound]
+Declaration ChanContinuous Chan.saw_meas [propext, Classical.choice, Quot.sound]
+Audited ChanContinuous (18 declarations)
+Declaration ChanWindow Chan.remainder.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.df.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow _private.ChanWindow.0.Chan.root_integral [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.variance.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.bias [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.root_expansion [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.remainder [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.reg_remainder [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow _private.ChanWindow.0.Chan.saw_nat [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.part.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.bias.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.variance_identity [propext, Classical.choice, Quot.sound]
+Declaration ChanWindow Chan.reg_part [propext, Classical.choice, Quot.sound]
+Audited ChanWindow (13 declarations)
+Declaration ChanBoxEstimate Chan.fluct.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_7 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_2 [propext]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_4 [propext]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_6 [propext]
+Declaration ChanBoxEstimate Chan.drift [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.split_band [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.band_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.BoxEstimate._proof_1 [propext]
+Declaration ChanBoxEstimate Chan.BoxEstimate [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.reg_drift [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.mu_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.budget [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.cost_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.fluct [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.width.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.D.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.fill.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.drift.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.diffBox.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.reg_fluct [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_3 [propext]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.fluct_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.budget._proof_1 [propext]
+Declaration ChanBoxEstimate Chan.p32_root [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.budget_one [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_8 [propext]
+Declaration ChanBoxEstimate Chan.base_le_p32 [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.one_box._simp_1_5 [propext]
+Declaration ChanBoxEstimate _private.ChanBoxEstimate.0.Chan.drift_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBoxEstimate Chan.budget._proof_2 [propext]
+Audited ChanBoxEstimate (32 declarations)
+Declaration ChanChoice Chan.root3 [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.root3_pos [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.cube_root3 [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice _private.ChanChoice.0.Chan.last_floor [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.final_root [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.edge_succ [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.choose_cutoff._proof_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.choose_cutoff [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.edge_one [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.root3.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.edge._proof_1 [propext]
+Declaration ChanChoice Chan.size [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.root3._proof_1 [propext]
+Declaration ChanChoice Chan.edge.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.edge_base [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.base_ratio [propext, Classical.choice, Quot.sound]
+Declaration ChanChoice Chan.edge [propext, Classical.choice, Quot.sound]
+Audited ChanChoice (17 declarations)
+Declaration ChanFold _private.ChanFold.0.Chan.size_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFold _private.ChanFold.0.Chan.bias_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFold Chan.full_remainder [propext, Classical.choice, Quot.sound]
+Declaration ChanFold Chan.reg_band [propext, Classical.choice, Quot.sound]
+Declaration ChanFold Chan.band.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFold _private.ChanFold.0.Chan.telescope [propext, Classical.choice, Quot.sound]
+Declaration ChanFold _private.ChanFold.0.Chan.finite_fold [propext, Classical.choice, Quot.sound]
+Declaration ChanFold Chan.small.eq_1 [propext, Classical.choice, Quot.sound]
+Audited ChanFold (8 declarations)
+Declaration ChanParameters _private.ChanParameters.0.Chan.small_size [propext, Classical.choice, Quot.sound]
+Declaration ChanParameters Chan.parameters [propext, Classical.choice, Quot.sound]
+Declaration ChanParameters Chan.budget_absorb [propext, Classical.choice, Quot.sound]
+Audited ChanParameters (3 declarations)
+Declaration ChanSpacingFreq Chan.freq_inj [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.Spacing.natDiagonal._proof_1_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.Spacing.natDiagonal [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.Spacing.p32_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.Spacing.natDiagonal._proof_1_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.Spacing.baseInfo [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingFreq Chan.p32.eq_1 [propext, Classical.choice, Quot.sound]
+Audited ChanSpacingFreq (7 declarations)
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_5 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_1 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.pointCode.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.pointCode [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack Chan.Spacing.slope_gcd_pack._simp_1_2 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.dvdGap [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_2 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_7 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_4 [propext]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanSpacingPack Chan.Spacing.gcdCube [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack Chan.Spacing.slope_gcd_pack [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.same_slope [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingPack _private.ChanSpacingPack.0.Chan.Spacing.code_lt._simp_1_3 [propext]
+Audited ChanSpacingPack (15 declarations)
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_2 [propext]
+Declaration ChanSpacingSum Chan.Spacing.rootBound [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_4 [propext]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_7 [propext]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.step [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_1 [propext]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_5 [propext]
+Declaration ChanSpacingSum _private.ChanSpacingSum.0.Chan.Spacing.partialBound._simp_1_3 [propext]
+Declaration ChanSpacingSum Chan.Spacing.weightedBound [propext, Classical.choice, Quot.sound]
+Audited ChanSpacingSum (11 declarations)
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.square_gap [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.det_identity [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.Spacing.offPairs.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.spacing_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.det_term [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.Spacing.near_column [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.center [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.off_size [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.gcd_le [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.Spacing.separation [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.period_le [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing _private.ChanSpacing.0.Chan.Spacing.slope_gap [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.Spacing.separation.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanSpacing Chan.Spacing.offPairs [propext, Classical.choice, Quot.sound]
+Audited ChanSpacing (14 declarations)
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.sine_orthogonal [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_1 [propext]
+Declaration ChanFourierSeries Chan.saw.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.coef_le [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._proof_1_11 [propext, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.resid [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.continuous_sine [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.poly_sq._simp_1_1 []
+Declaration ChanFourierSeries Chan.SmallFourier.continuous_poly [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.poly.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.end_sine [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_poly [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._proof_1_1 [propext, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.poly [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.poly_sq [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_9 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sq [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.amplitude.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_8 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.sine.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_6 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_7 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_5 [propext]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_4 [propext]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_2 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.sine [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sine._proof_1 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.amplitude [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.coef_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.abs_amplitude [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.resid.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.diagonal_tail [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_4 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_7 [propext]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_6 [propext]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_5 [propext]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.cos_mean_zero [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.amplitude_sq [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.resid_sq_mean [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.diagonal_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.poly_sq._simp_1_2 [propext, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._proof_1_3 [propext, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._proof_1_2 [propext, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.periodic_resid [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail._simp_1_10 [propext]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.sine_poly [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.coef.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.coef [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries Chan.SmallFourier.sum_tail [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierSeries _private.ChanFourierSeries.0.Chan.SmallFourier.linear_sine._simp_1_3 [propext]
+Audited ChanFourierSeries (51 declarations)
+Declaration ChanFourierWeight Chan.SmallFourier.avg._proof_1 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.wave [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.continuous_wave [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_periodic_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_5 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_3 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_mul [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.energy.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_1 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_add [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight _private.ChanFourierWeight.0.Chan.SmallFourier.periodic_integral_bound [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_square_change [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_sub [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_mono [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_wave_zero [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.root_bounds [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_wave_min [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.energy_avg [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_wave_le_one [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_7 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_6 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_2 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_const._simp_1_4 [propext]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_wave_decay [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight Chan.SmallFourier.avg_wave_pair [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierWeight _private.ChanFourierWeight.0.Chan.SmallFourier.wave_parts [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierWeight _private.ChanFourierWeight.0.Chan.SmallFourier.pointwise_square_change [propext,
+ Classical.choice,
+ Quot.sound]
+Audited ChanFourierWeight (31 declarations)
+Declaration ChanFourierApprox Chan.SmallFourier.atom [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.error_cost [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.continuous_approx [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.cutoff_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.mode_bounds [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.int_sq_of_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.cutoff [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.continuous_atom [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.resid_sq_int [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.period_bounds [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox _private.ChanFourierApprox.0.Chan.SmallFourier.abs_saw [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.freq [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.poly_shift [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.small_int [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.avg_resid_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.modes [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.truncDiag._proof_1 [propext]
+Declaration ChanFourierApprox Chan.SmallFourier.truncDiag [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox _private.ChanFourierApprox.0.Chan.SmallFourier.measurable_saw [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.wave.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.error_expansion [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.base_card [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.approx [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.error_int [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierApprox Chan.SmallFourier.bases [propext, Classical.choice, Quot.sound]
+Audited ChanFourierApprox (25 declarations)
+Declaration ChanFourierPairs Chan.SmallFourier.gapCost [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs _private.ChanFourierPairs.0.Chan.SmallFourier.sum_frequency_cost [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.cutoff.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_cost._simp_1_1 [propext, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_cost [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs _private.ChanFourierPairs.0.Chan.SmallFourier.square_expansion [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.modes.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.approximation_bound._simp_1_1 [propext, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_estimate [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pairMain.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.log_modes [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.freq_diff_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_cost._simp_1_2 [propext, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_avg_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pairAvg [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pairMain._proof_1 [propext]
+Declaration ChanFourierPairs Chan.SmallFourier.pairMain [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.approximation_bound._simp_1_2 [propext, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.approximation_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.freq_sum_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_main_sum [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pairAvg.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourierPairs Chan.SmallFourier.pair_identity [propext, Classical.choice, Quot.sound]
+Audited ChanFourierPairs (23 declarations)
+Declaration ChanFourier Chan.SmallFourier.log_weight [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier Chan.small_kernel [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier Chan.SmallFourier.explicit_small_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier Chan.SmallFourier.truncDiag.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier Chan.SmallFourier.truncation_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier Chan.SmallFourier.diag_upper [propext, Classical.choice, Quot.sound]
+Declaration ChanFourier _private.ChanFourier.0.Chan.SmallFourier.transfer [propext, Classical.choice, Quot.sound]
+Audited ChanFourier (7 declarations)
+Declaration ChanDiagKernel Chan.Diagonal.kernel._proof_1 [propext]
+Declaration ChanDiagKernel Chan.Diagonal.kernel._proof_2 [propext]
+Declaration ChanDiagKernel Chan.Diagonal.kernel_continuousAt [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.envelope_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.continuous_F [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.summable_zeta [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.zeta_pos [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel_le_envelope [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.F.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.envelope [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.envelope_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagKernel Chan.Diagonal.kernel_integral_pos [propext, Classical.choice, Quot.sound]
+Audited ChanDiagKernel (16 declarations)
+Declaration ChanDiagFourier Chan.Diagonal.wave._proof_1 [propext]
+Declaration ChanDiagFourier Chan.Diagonal.wave_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagFourier Chan.Diagonal.wave.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagFourier _private.ChanDiagFourier.0.Chan.Diagonal.hasSum_cos_sq [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagFourier Chan.Diagonal.wave [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagFourier _private.ChanDiagFourier.0.Chan.Diagonal.bernoulli_two [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagFourier Chan.Diagonal.hasSum_wave [propext, Classical.choice, Quot.sound]
+Audited ChanDiagFourier (7 declarations)
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_8 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.sincWeight.eq_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant Chan.variance_constant_pos [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_3 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_5 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.sincWeight._proof_1 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.hasSum_mode_integrals [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant Chan.V.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_integral [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant Chan.Diagonal.integral_div_zeta_eq_V [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.sincWeight [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_6 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_7 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_4 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode_substitution._simp_1_2 [propext]
+Declaration ChanDiagConstant _private.ChanDiagConstant.0.Chan.Diagonal.mode._proof_1 [propext]
+Audited ChanDiagConstant (18 declarations)
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.cell [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid_limit [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.cell.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.grid_cell [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.grid_pointwise [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid_integral [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid Chan.Diagonal.grid_integral_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.cell_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagGrid _private.ChanDiagGrid.0.Chan.Diagonal.grid_measurable [propext, Classical.choice, Quot.sound]
+Audited ChanDiagGrid (12 declarations)
+Declaration ChanDiagDensity _private.ChanDiagDensity.0.Chan.Diagonal.inverse_identity [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagDensity Chan.Diagonal.weight [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagDensity _private.ChanDiagDensity.0.Chan.Diagonal.zeta_two_zero_index [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagDensity Chan.Diagonal.weight.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagDensity Chan.zeta.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagDensity Chan.Diagonal.tsum_weight [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagDensity Chan.Diagonal.summable_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagDensity Chan.Diagonal.weight_bound [propext, Classical.choice, Quot.sound]
+Audited ChanDiagDensity (8 declarations)
+Declaration ChanDiagonal Chan.diag.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_2 [propext]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_4 [propext]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_7 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_6 [propext]
+Declaration ChanDiagonal Chan.diagonal_limit [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_limit [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_bound [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_5 [propext]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_3 [propext]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution_eq._simp_1_8 [propext]
+Declaration ChanDiagonal Chan.p32.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal Chan.Diagonal.sum_limit [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.kernel_scaled [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal _private.ChanDiagonal.0.Chan.Diagonal.contribution [propext, Classical.choice, Quot.sound]
+Declaration ChanDiagonal Chan.Diagonal.diag_eq_tsum [propext, Classical.choice, Quot.sound]
+Audited ChanDiagonal (18 declarations)
+Declaration ChanMaxCov Chan.Maximal.jump_prod_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.saw.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.grid_osc [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.grid_period [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov _private.ChanMaxCov.0.Chan.Maximal.bezout_shift [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.saw_diff_le [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.prod_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.covariance [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.grid [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_lower [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.translate_unit [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov _private.ChanMaxCov.0.Chan.Maximal.rotate_product [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.saw_int [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov _private.ChanMaxCov.0.Chan.Maximal.grid_diff [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.measurable_saw [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov _private.ChanMaxCov.0.Chan.Maximal.grid_upper [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.saw_nat [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_period [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov Chan.Maximal.jump_zero [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxCov _private.ChanMaxCov.0.Chan.Maximal.rotate_saw [propext, Classical.choice, Quot.sound]
+Audited ChanMaxCov (24 declarations)
+Declaration ChanMaxBlock Chan.Maximal.inc_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.domain [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.insert_point [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.mass_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_long [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_rescale [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.mass [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.inc [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_int [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.average [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock _private.ChanMaxBlock.0.Chan.Maximal.time_int [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.inc_sq_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock _private.ChanMaxBlock.0.Chan.Maximal.slide [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.inc_diff [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_unit [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.domain._proof_1 [propext]
+Declaration ChanMaxBlock Chan.Maximal.inc.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.block_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.inc_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_period [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.kernel_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.average_int [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.average_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxBlock Chan.Maximal.rect_int [propext, Classical.choice, Quot.sound]
+Audited ChanMaxBlock (25 declarations)
+Declaration ChanMaxMass Chan.Maximal.dyadic_cover [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.hit_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.harmonic_dyadic [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.hit [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.hit.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.gcd_majorant [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.divisor_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass Chan.Maximal.mass_join [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass Chan.Maximal.mass_dyadic [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxMass Chan.Maximal.dyadic_cover._proof_1_1 [propext, Quot.sound]
+Declaration ChanMaxMass _private.ChanMaxMass.0.Chan.Maximal.hit_sum [propext, Classical.choice, Quot.sound]
+Audited ChanMaxMass (11 declarations)
+Declaration ChanMaxTree Chan.Maximal.tree_prefix._proof_1_1 [propext, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_full._simp_1_3 [propext]
+Declaration ChanMaxTree Chan.Maximal.tree._f [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_int [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree.match_1 []
+Declaration ChanMaxTree Chan.Maximal.tree._unsafe_rec [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_prefix [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree._sunfold [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_integral [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree_full [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree _private.ChanMaxTree.0.Chan.Maximal.cauchy_step [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree.eq_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree Chan.Maximal.tree.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanMaxTree _private.ChanMaxTree.0.Chan.Maximal.dyadic_end [propext]
+Audited ChanMaxTree (16 declarations)
+Declaration ChanMaximal _private.ChanMaximal.0.Chan.Maximal.prefix_choice [propext, Classical.choice, Quot.sound]
+Declaration ChanMaximal Chan.Maximal.prefix_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaximal Chan.max_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanMaximal _private.ChanMaximal.0.Chan.Maximal.prefix_choice._simp_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanMaximal Chan.Maximal.prefix_dyadic [propext, Classical.choice, Quot.sound]
+Declaration ChanMaximal _private.ChanMaximal.0.Chan.Maximal.prefix_choice._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanMaximal Chan.Maximal.prefix_sq_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanMaximal _private.ChanMaximal.0.Chan.Maximal.prefix_choice._proof_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanMaximal Chan.Maximal.prefix_tree [propext, Classical.choice, Quot.sound]
+Audited ChanMaximal (9 declarations)
+Declaration ChanRatioIntegral Chan.saw.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.clip_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_5 [propext]
+Declaration ChanRatioIntegral Chan.Ratio.discrepancy_window [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.D.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.ratio_eq [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.mem_grid [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._proof_1_8 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.model_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_6 [propext]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_4 [propext]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_2 [propext]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_7 [propext]
+Declaration ChanRatioIntegral Chan.Ratio.abs_saw [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.continuous_part_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.integral_dilation [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.clip.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.swing [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.integral_unit_bound [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.clip [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral Chan.Ratio.saw_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioIntegral _private.ChanRatioIntegral.0.Chan.Ratio.clipped_inter._simp_1_1 [propext]
+Audited ChanRatioIntegral (23 declarations)
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interval_sum_le [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interval_sum_le._simp_1_2 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.clip_left [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.boundaries.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.boundaries [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.max_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.max_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interior [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.model_sq_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.clip_mid [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.errors_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.band [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interval_sum_le._simp_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.band_eq_one [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interior_le [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.band._proof_1 [propext]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.band_nonneg [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.error_sq [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.prefix_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.saw_pair_sq [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.grid_card_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete Chan.Ratio.max_measurable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.clip_right [propext, Classical.choice, Quot.sound]
+Declaration ChanRatioDiscrete _private.ChanRatioDiscrete.0.Chan.Ratio.interval_sum_le._proof_1_3 [propext,
+ Classical.choice,
+ Quot.sound]
+Audited ChanRatioDiscrete (24 declarations)
+Declaration ChanRatio Chan.ratio_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.band_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.max_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.boundaries_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.band_integral_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.boundaries_integral_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.prefix_integral_le [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.sample._proof_1 [propext]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.sample [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio Chan.Ratio.band.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.prefix_integral_le._proof_1_1 [propext,
+ Classical.choice,
+ Quot.sound]
+Declaration ChanRatio _private.ChanRatio.0.Chan.Ratio.integral_estimate [propext, Classical.choice, Quot.sound]
+Audited ChanRatio (12 declarations)
+Declaration ChanBlockOps Chan.Block.Axis.shifted_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.sub [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.lo [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.hi [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.D_sub [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.sq_int [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.loc [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mixed_square [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.comp [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk.noConfusion [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.D_comm [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.casesOn [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.rev.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.mk._flat_ctor [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.mul_left [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.ctorIdx [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.mk [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis._sizeOf_inst [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.op_int [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.D.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.casesOn [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk.congr_simp [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.noConfusionType [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.meas [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.D_congr [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.integral_D [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.rev._proof_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.op.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.meas [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.rec [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk.inj [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.sq [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis._sizeOf_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.diff [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.recOn [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk.sizeOf_spec [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.rec [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.mk.injEq [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.rev [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.bdd [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.noConfusion [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.comm [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Test.finite [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.op [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.adjoint [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.recOn [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockOps Chan.Block.Axis.test [propext, Classical.choice, Quot.sound]
+Audited ChanBlockOps (51 declarations)
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_7 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_10 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_12 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_9 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_11 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_11 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.autoCorr_test [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.step.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_6 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_8 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile_diff [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.autoCorr_int [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._simp_1_4 [propext]
+Declaration ChanBlockProfile Chan.Block.window_int._simp_1_4 [propext]
+Declaration ChanBlockProfile Chan.Block.window.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile_int [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_5 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_10 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_9 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile_test [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_12 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.step [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._proof_1_8 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_6 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_7 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.step_test [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_int._proof_1_5 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.profile_square [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.autoCorr [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockProfile Chan.Block.window_eq._simp_1_3 [propext]
+Declaration ChanBlockProfile Chan.Block.window_int._simp_1_3 [propext]
+Declaration ChanBlockProfile Chan.Block.window_test [propext, Classical.choice, Quot.sound]
+Audited ChanBlockProfile (37 declarations)
+Declaration ChanBlockRatio Chan.Block.log_axis_corr._simp_1_2 [propext]
+Declaration ChanBlockRatio Chan.Block.coeff._proof_1 [propext]
+Declaration ChanBlockRatio Chan.Block.coeff._proof_4 [propext]
+Declaration ChanBlockRatio Chan.Block.exp_control [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.coeff._proof_2 [propext]
+Declaration ChanBlockRatio Chan.Block.coeff._proof_3 [propext]
+Declaration ChanBlockRatio Chan.Block.logAxis [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.log_control [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.log_axis_corr._simp_1_1 [propext]
+Declaration ChanBlockRatio Chan.Block.ratio_zero [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.corr_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.logAxis._proof_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.log_axis_corr [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.RatioEstimate._proof_2 [propext]
+Declaration ChanBlockRatio Chan.Block.RatioEstimate._proof_1 [propext]
+Declaration ChanBlockRatio Chan.Block.RatioEstimate [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.corr_integral_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockRatio Chan.Block.coeff [propext, Classical.choice, Quot.sound]
+Audited ChanBlockRatio (18 declarations)
+Declaration ChanBlockWindow Chan.Block.move_test [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.translated_segment [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.averaged_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.move [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.moving_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.bridge [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.sqrt_two_le [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.averaged.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.averaged._proof_1 [propext]
+Declaration ChanBlockWindow Chan.Block.averaged [propext, Classical.choice, Quot.sound]
+Declaration ChanBlockWindow Chan.Block.log_pull [propext, Classical.choice, Quot.sound]
+Audited ChanBlockWindow (11 declarations)
+Declaration ChanBlock Chan.Block.coordinate_window [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.countAxis [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.block_bound [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.D_interval._simp_1_3 [propext]
+Declaration ChanBlock Chan.Block.coordinate_window._simp_1_2 [propext]
+Declaration ChanBlock Chan.Block.recover [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.baseAxis._proof_1 [propext]
+Declaration ChanBlock Chan.Block.scale_lower [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.countAxis._proof_1 [propext]
+Declaration ChanBlock Chan.Block.baseAxis._proof_2 [propext]
+Declaration ChanBlock Chan.Block.D_interval [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.D_interval._simp_1_2 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.p32.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.baseAxis [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.scale_upper [propext, Classical.choice, Quot.sound]
+Declaration ChanBlock Chan.Block.D_interval._simp_1_1 [propext, Classical.choice, Quot.sound]
+Audited ChanBlock (16 declarations)
+Declaration ChanConjecture Chan.large_kernel [propext, Classical.choice, Quot.sound]
+Declaration ChanConjecture Chan.chan_one [propext, Classical.choice, Quot.sound]
+Declaration ChanConjecture Chan.large_asymptotic [propext, Classical.choice, Quot.sound]
+Declaration ChanConjecture Chan.small_asymptotic [propext, Classical.choice, Quot.sound]
+Declaration ChanConjecture _private.ChanConjecture.0.Chan.perturb_ratio [propext, Classical.choice, Quot.sound]
+Audited ChanConjecture (5 declarations)
+Declaration ChanNative Chan.K.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.Q_eq_native [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.zeta_eq_riemannZeta_re [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.variance.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.Q.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.NativeCore [propext, Classical.choice, Quot.sound]
+Declaration ChanNative _private.ChanNative.0.Chan.count_nonneg [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.variance_integrand_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanNative _private.ChanNative.0.Chan.count_mono [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.native_of_core [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.squarefull_iff_prime_sq_dvd [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.NativeCore._proof_1 [propext]
+Declaration ChanNative Chan.V.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.native_variance_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.NativeCore.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.sinc_integrand_integrable [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.zeta.eq_1 [propext, Classical.choice, Quot.sound]
+Declaration ChanNative Chan.NativeCore._proof_2 [propext]
+Declaration ChanNative Chan.NativeCore._proof_3 [propext]
+Audited ChanNative (19 declarations)
+Declaration ChanSolution Chan.constant_positive [propext, Classical.choice, Quot.sound]
+Declaration ChanSolution Chan.solution [propext, Classical.choice, Quot.sound]
+Audited ChanSolution (2 declarations)
+43 modules, 772 declarations, 647 theorems
+Axiom union [Quot.sound, Classical.choice, propext]
+Native type Chan.solution (77 constants) [Real,
+ Nat.cast,
+ Real.instNatCast,
+ Finset.card,
+ Nat,
+ Finset.filter,
+ Nat.Prime,
+ Dvd.dvd,
+ Nat.instDvd,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ Classical.propDecidable,
+ Finset.Icc,
+ Nat.instPreorder,
+ Nat.instLocallyFiniteOrder,
+ Nat.floor,
+ Real.semiring,
+ Real.partialOrder,
+ FloorRing.toFloorSemiring,
+ Real.instRing,
+ Real.linearOrder,
+ Real.instFloorRing,
+ Complex.re,
+ riemannZeta,
+ Complex.ofReal,
+ LT.lt,
+ Real.instLT,
+ Zero.toOfNat0,
+ Real.instZero,
+ Filter.Eventually,
+ LE.le,
+ Real.instLE,
+ Real.instPow,
+ HSub.hSub,
+ instHSub,
+ Real.instSub,
+ HDiv.hDiv,
+ instHDiv,
+ DivInvMonoid.toDiv,
+ Real.instDivInvMonoid,
+ One.toOfNat1,
+ Real.instOne,
+ instOfNatAtLeastTwo,
+ Nat.instAtLeastTwoHAddOfNat,
+ Nat.instNeZeroSucc,
+ abs,
+ Real.lattice,
+ Real.instAddGroup,
+ MeasureTheory.integral,
+ Real.normedAddCommGroup,
+ InnerProductSpace.toNormedSpace,
+ Real.instRCLike,
+ NormedAddCommGroup.toSeminormedAddCommGroup,
+ RCLike.toInnerProductSpaceReal,
+ MeasureTheory.MeasureSpace.toMeasurableSpace,
+ Real.measureSpace,
+ MeasureTheory.Measure.restrict,
+ MeasureTheory.MeasureSpace.volume,
+ Set.Ioc,
+ Real.instPreorder,
+ HMul.hMul,
+ instHMul,
+ Real.instMul,
+ Real.instMonoid,
+ HAdd.hAdd,
+ instHAdd,
+ Real.instAdd,
+ Real.sqrt,
+ Set.Ioi,
+ Real.sinc,
+ Real.pi,
+ Filter.atTop]
+Native type Chan.constant_positive (44 constants) [Real,
+ Complex.re,
+ riemannZeta,
+ Complex.ofReal,
+ LT.lt,
+ Real.instLT,
+ OfNat.ofNat,
+ Zero.toOfNat0,
+ Real.instZero,
+ HMul.hMul,
+ instHMul,
+ Real.instMul,
+ HDiv.hDiv,
+ instHDiv,
+ DivInvMonoid.toDiv,
+ Real.instDivInvMonoid,
+ instOfNatAtLeastTwo,
+ Real.instNatCast,
+ Nat.instAtLeastTwoHAddOfNat,
+ Nat,
+ instOfNatNat,
+ Nat.instNeZeroSucc,
+ MeasureTheory.integral,
+ Real.normedAddCommGroup,
+ InnerProductSpace.toNormedSpace,
+ Real.instRCLike,
+ NormedAddCommGroup.toSeminormedAddCommGroup,
+ RCLike.toInnerProductSpaceReal,
+ MeasureTheory.MeasureSpace.toMeasurableSpace,
+ Real.measureSpace,
+ MeasureTheory.Measure.restrict,
+ MeasureTheory.MeasureSpace.volume,
+ Set.Ioi,
+ Real.instPreorder,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid,
+ Real.sinc,
+ Real.pi,
+ Real.instPow,
+ One.toOfNat1,
+ Real.instOne]
+Native type Chan.native_variance_integrable (65 constants) [Real,
+ Nat.cast,
+ Real.instNatCast,
+ Finset.card,
+ Nat,
+ Finset.filter,
+ Nat.Prime,
+ Dvd.dvd,
+ Nat.instDvd,
+ HPow.hPow,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Nat.instMonoid,
+ OfNat.ofNat,
+ instOfNatNat,
+ Classical.propDecidable,
+ Finset.Icc,
+ Nat.instPreorder,
+ Nat.instLocallyFiniteOrder,
+ Nat.floor,
+ Real.semiring,
+ Real.partialOrder,
+ FloorRing.toFloorSemiring,
+ Real.instRing,
+ Real.linearOrder,
+ Real.instFloorRing,
+ Complex.re,
+ riemannZeta,
+ Complex.ofReal,
+ MeasureTheory.IntegrableOn,
+ MeasureTheory.MeasureSpace.toMeasurableSpace,
+ Real.measureSpace,
+ UniformSpace.toTopologicalSpace,
+ PseudoMetricSpace.toUniformSpace,
+ Real.pseudoMetricSpace,
+ ESeminormedAddMonoid.toContinuousENorm,
+ SeminormedAddGroup.toESeminormedAddMonoid,
+ SeminormedAddCommGroup.toSeminormedAddGroup,
+ NonUnitalSeminormedRing.toSeminormedAddCommGroup,
+ NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing,
+ SeminormedCommRing.toNonUnitalSeminormedCommRing,
+ NormedCommRing.toSeminormedCommRing,
+ Real.normedCommRing,
+ Real.instMonoid,
+ HSub.hSub,
+ instHSub,
+ Real.instSub,
+ HAdd.hAdd,
+ instHAdd,
+ Real.instAdd,
+ HMul.hMul,
+ instHMul,
+ Real.instMul,
+ instOfNatAtLeastTwo,
+ Nat.instAtLeastTwoHAddOfNat,
+ Nat.instNeZeroSucc,
+ Real.sqrt,
+ HDiv.hDiv,
+ instHDiv,
+ DivInvMonoid.toDiv,
+ Real.instDivInvMonoid,
+ Set.Ioc,
+ Real.instPreorder,
+ MeasureTheory.MeasureSpace.volume]
+Native type Chan.sinc_integrand_integrable (44 constants) [MeasureTheory.IntegrableOn,
+ Real,
+ MeasureTheory.MeasureSpace.toMeasurableSpace,
+ Real.measureSpace,
+ UniformSpace.toTopologicalSpace,
+ PseudoMetricSpace.toUniformSpace,
+ Real.pseudoMetricSpace,
+ ESeminormedAddMonoid.toContinuousENorm,
+ SeminormedAddGroup.toESeminormedAddMonoid,
+ SeminormedAddCommGroup.toSeminormedAddGroup,
+ NonUnitalSeminormedRing.toSeminormedAddCommGroup,
+ NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing,
+ SeminormedCommRing.toNonUnitalSeminormedCommRing,
+ NormedCommRing.toSeminormedCommRing,
+ Real.normedCommRing,
+ HMul.hMul,
+ instHMul,
+ Real.instMul,
+ HPow.hPow,
+ Nat,
+ instHPow,
+ NPow.toPow,
+ Monoid.toNPow,
+ Real.instMonoid,
+ Real.sinc,
+ Real.pi,
+ OfNat.ofNat,
+ instOfNatNat,
+ Real.instPow,
+ HDiv.hDiv,
+ instHDiv,
+ DivInvMonoid.toDiv,
+ Real.instDivInvMonoid,
+ One.toOfNat1,
+ Real.instOne,
+ instOfNatAtLeastTwo,
+ Real.instNatCast,
+ Nat.instAtLeastTwoHAddOfNat,
+ Nat.instNeZeroSucc,
+ Set.Ioi,
+ Real.instPreorder,
+ Zero.toOfNat0,
+ Real.instZero,
+ MeasureTheory.MeasureSpace.volume]

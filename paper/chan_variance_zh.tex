@@ -1,0 +1,1032 @@
+\documentclass[11pt,a4paper]{ctexart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ET}{\mathcal E_T}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\renewcommand{\proofname}{证明}
+\title{短区间内平方满数的方差\\
+\large Chan 猜想的初等证明}
+\author{Research manuscript}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+我们无条件证明 Chan 关于区间 $(x,(\sqrt{x}+H)^2]$ 内平方满数计数方差的猜想，
+所得渐近式在 $X^\varepsilon\le H\le X^{1/4-\varepsilon}$ 上一致成立。
+平均取遍 $[X,2X]$ 内的实数 $x$，中心项为 $\zeta(3/2)H/\zeta(3)$。
+在 $a^2b^3$ 参数化中，$b$ 无平方因子。对大底数 $b$，先展开无平方因子条件，
+再减去底数变量的连续密度。在对数坐标上对固定位移取平均，可将问题化为估计混合卷积的
+平方积分。我们把该积分写成两个比值相关函数的内积，再用初等协方差计算和极大不等式
+同时控制这两个函数。
+对小底数，我们保留原积分权，用计入有理斜率重数的间距估计处理傅里叶项。
+\end{abstract}
+
+\section{方差问题}
+
+若正整数 $n$ 的每个素因子 $p$ 都满足 $p^2\mid n$，则称 $n$ 为平方满数。
+记所有正平方满数的集合为 $\mathcal S$，其中包括 $1$。对实数 $x$ 记
+\[
+ Q(x)=\#\{n\in\mathcal S:n\le x\},\qquad
+ K=\frac{\zeta(3/2)}{\zeta(3)} .
+\]
+当 $z\ne0$ 时记 $\sinc z=\sin(z)/z$，并令 $\sinc 0=1$。
+对实数 $X,H>0$ 定义
+\begin{align}
+ \VV&=\frac{4\zeta(4/3)}{3\zeta(2)}
+       \int_0^\infty \sinc^2(\pi u)\,u^{1/3}\,du ,\label{eq:constant}\\
+ \mathcal W(X,H)&=\frac1X\int_X^{2X}
+       \bigl(Q(x+2\sqrt{x}\,H+H^2)-Q(x)-KH\bigr)^2\,dx .
+       \label{eq:variance}
+\end{align}
+式 \eqref{eq:constant} 的被积函数在零点右邻域为正，且在 $u>0$ 时
+以 $\min(u^{1/3},\pi^{-2}u^{-5/3})$ 为上界，故 $0<\VV<\infty$。
+除另有说明外，积分均取 Lebesgue 测度。
+
+\begin{theorem}\label{th:main}
+固定任意 $\varepsilon>0$。当 $X\to\infty$ 时，
+\begin{equation}\label{eq:main}
+ \mathcal W(X,H)\sim\VV H^{2/3}
+ \qquad\bigl(X^\varepsilon\le H\le X^{1/4-\varepsilon}\bigr)
+\end{equation}
+对上述范围内的实数 $H$ 一致成立。具体地，给定 $\delta>0$，存在
+$X_0(\varepsilon,\delta)$，使得对一切实数 $X\ge X_0$ 和范围内的一切 $H$ 都有
+\[
+ \left|\frac{\mathcal W(X,H)}{\VV H^{2/3}}-1\right|<\delta .
+\]
+\end{theorem}
+
+这正是 Chan 第一篇论文 \cite[第 2 页]{ChanI} 的猜想 1。区间在平方根坐标下的长度恒为 $H$。
+Bateman 与 Grosswald \cite{BG} 的经典计数公式中有两项
+$K\sqrt{x}$ 和 $Cx^{1/3}$，其中 $C=\zeta(2/3)/\zeta(2)$。
+写 $t=\sqrt{x}\asymp T=\sqrt X$。当 $0<H\le T$ 时，首项的增量为 $KH$，
+次项增量的绝对值为 $|C|((t+H)^{2/3}-t^{2/3})\asymp H/T^{1/3}$。
+如 Chan 所指出，当 $H=X^{1/4}$ 时，这一量达到均方根的尺度 $H^{1/3}$。
+下文直接估计连续密度项和中心项的截尾误差，从中得到这一尺度。
+证明所用的各个 $\zeta$ 值均可写成绝对收敛的狄利克雷级数。
+
+\subsection*{先前结果}
+
+受无平方因子整数的方差研究，特别是 \cite{GMRR} 的启发，Chan 在
+\cite[定理 1]{ChanI} 中证明了当 $X^{3\eta}\le H\le X^{1/2-\eta}$ 时
+$\mathcal W(X,H)\ll_\eta H^{16/11+\eta}$。该文定理 2 在 Lindel\"of 假设下
+给出 $X^\eta\le H\le X^{3/14-\eta}$ 范围内的渐近式。
+在续篇 \cite[定理 2]{ChanII} 中，Chan 对 $0<\eta<0.01$ 无条件证明了
+\[
+ \mathcal W(X,H)=\VV H^{2/3}+O_\eta(H^{2/3-\eta/16})
+ \qquad (X^\eta\le H\le X^{189/1046-2\eta}).
+\]
+续篇 \cite{ChanII} 的定理 3 已在黎曼猜想或 Lindel\"of 假设任一条件下
+证明了猜想的完整范围。
+
+在 $a^2b^3$（$b$ 无平方因子）这一表示中，Chan 已在更宽的
+$X^\eta\le H\le X^{3/10-3\eta}$ 范围内处理了小底数段
+$b\le H^{2/3+\eta}$，其中 $0<\eta<0.01$，见 \cite[命题 1]{ChanII}。
+该命题减去 $H\sum_{b\le H^{2/3+\eta}}\mu^2(b)b^{-3/2}$，
+得到与下文同型的对角和，续篇命题 2 又求出了这一对角和的渐近式。
+本文取固定分界点 $H^{41/60}$，给出与大底数估计相衔接的小底数证明。
+扩大无条件范围的主要问题在于控制分界点以上的全部底数。
+
+Meemark 与 Wongcharoenbhorn \cite[定理 1.1]{MW} 考察原变量中长度固定的
+区间 $(x,x+h]$，减去 $K\sqrt{x}+Cx^{1/3}$ 两项的增量。他们证明，
+对 $0<\eta<1/1000$ 和 $X^\eta\le h\le X^{1-\eta}$，
+相应归一化二阶矩的上界族 $O_\eta(X^{1/5+5\eta})$ 与该文的
+$1/10$ 拟黎曼假设等价，即所有非平凡 $\zeta$ 零点均在带域
+$2/5\le\Re s\le3/5$ 内。该文定理 1.2 讨论算术级数。
+Trifonov \cite[定理 1]{Trifonov} 对 $\theta=8/65+\eta<1/2$、$\eta>0$
+得到逐点渐近式 $Q(x+x^{1/2+\theta})-Q(x)\sim(K/2)x^\theta$。
+Sankaranarayanan 与 Akhilesh \cite{SA} 在黎曼猜想及非平凡零点均为单零点
+的假设下研究 $Q(x)$ 的误差。
+
+\subsection*{证明思路}
+
+在平方根坐标下，每个无平方因子底数 $b$ 的计数减去 $H/b^{3/2}$，
+等于相应区间内的整数点数减区间长度。
+对大底数，我们展开 $\mu^2(b)$，在底数变量上也减去连续长度。
+两个变量的计数测度都扣去长度测度后，可利用二者的对称性。
+取对数再求平方积分，便能将同一变量的两个副本配对，每一对都对应一个比值落入短区间的问题。
+即使整数求和的端点随比值参数移动，周期协方差计算仍能给出所需的控制。
+对小底数，频率相等的傅里叶项给出主项，非零行列式的整除性则控制彼此接近的频率。
+
+\section{精确化为底数求和}\label{sec:reduction}
+
+下文未另作说明的整数指标均为正，二进分层的层号和空前缀的长度可以为零。
+对数均为自然对数。除特别注明外，隐常数均为绝对常数。记
+\[
+ p(u)=u^{3/2}\quad(u>0),\qquad f(y)=\lfloor y\rfloor-y,\qquad
+ F(y)=\{y\}(1-\{y\}),
+\]
+其中 $\{y\}=y-\lfloor y\rfloor$。M\"obius 函数 $\mu$ 在 $k$ 个不同素数的
+乘积上取 $(-1)^k$，在有素数平方因子的整数上取零，特别地 $\mu(1)=1$。
+
+\subsection{计数与中心项}
+
+按素因子指数的奇偶性，每个正整数都唯一写为 $c^2 b$，其中 $b$ 为所有奇指数素因子
+的乘积。该整数平方满，当且仅当这些素数均整除 $c$，即 $b\mid c$。
+令 $c=ab$，便得到 $b$ 无平方因子的唯一表示 $a^2b^3$。
+这里允许 $a$ 与 $b$ 有公共素因子。若 $t\ge0$，正整数 $N$ 满足 $t\le p(N)$，
+则 $a^2b^3\le t^2$ 等价于 $a\le t/p(b)$，并且必有 $b\le N$。因此
+\begin{equation}\label{eq:count}
+ Q(t^2)=\sum_{b\le N}\mu^2(b)\left\lfloor\frac{t}{p(b)}\right\rfloor .
+\end{equation}
+当 $t/p(b)$ 恰为整数时，上端点也计入。
+
+按第一种表示对 $(c^2 b)^{-3/2}$ 求和，由正项换序可得
+$\zeta(3/2)=\zeta(3)\sum_b\mu^2(b)/p(b)$。特别地，
+\begin{equation}\label{eq:Ktail}
+ 0\le K-\sum_{b\le N}\frac{\mu^2(b)}{p(b)}
+       \le \frac{6}{\sqrt{N+1}} .
+\end{equation}
+事实上，对 $n\ge1$，把根式差有理化并用 $n+1\le2n$ 即得
+$n^{-3/2}\le 6(n^{-1/2}-(n+1)^{-1/2})$，求和后相消。还要用到
+\begin{equation}\label{eq:mobius}
+ \mu^2(b)=\sum_{d^2\mid b}\mu(d),\qquad
+ \sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac1{\zeta(2)} .
+\end{equation}
+第一式来自对满足 $p^2\mid b$ 的素数展开因子 $1-1$ 的乘积，空积为一。
+将第二式左端乘以 $\zeta(2)$，绝对收敛允许按两指标之积合并。
+同样的乘积展开表明系数 $\sum_{d\mid n}\mu(d)$ 在 $n>1$ 时均为零，故得第二式。
+
+\subsection{原积分权与末端底数}
+
+令 $T=\sqrt X$，$t=\sqrt x$。对取样区间上的有界可测实函数定义
+\begin{equation}\label{eq:avg}
+ \avg{g}=\frac1{T^2}\int_T^{\sqrt2 T}2t\,g(t)\,dt,\qquad
+ \ET(g)=\avg{g^2}.
+\end{equation}
+该密度的积分为一。在 \eqref{eq:variance} 中作代换 $x=t^2$，恰有
+\begin{equation}\label{eq:root}
+ \mathcal W(X,H)=\ET\bigl(t\mapsto Q((t+H)^2)-Q(t^2)-KH\bigr).
+\end{equation}
+区间上的计数函数是有界可测阶梯函数。下文的有限和均为 Borel 可测函数。
+对联合 Borel 可测的有界函数在一个变量的有限区间上积分，所得函数也可测。
+对正权 $w_i$ 和 $\delta>0$，我们使用
+\begin{align}
+ \ET\Bigl(\sum_i g_i\Bigr)
+    &\le\Bigl(\sum_i w_i\Bigr)\sum_i\frac{\ET(g_i)}{w_i},
+       \label{eq:sum}\\
+ |\ET(g+u)-\ET(g)|
+    &\le\delta\ET(g)+(1+\delta^{-1})\ET(u).
+       \label{eq:perturb}
+\end{align}
+两式分别对逐点的 Cauchy--Schwarz 不等式与
+$2|gu|\le\delta g^2+\delta^{-1}u^2$ 取平均即得。
+
+在主定理的估计中，固定
+\begin{equation}\label{eq:params}
+ R=H^{1/60},\qquad H=R^{60},\qquad
+ Y=R^{41},\qquad M=\lfloor R^{46}\rfloor,\qquad
+ \Lambda=1+\log(2+32T).
+\end{equation}
+先假设 $R\ge2$ 且 $T\ge R^{120}$，于是 $16H\le T$。
+当 $X$ 充分大时，这些条件在 \eqref{eq:main} 的整个范围内成立。
+对实底数 $b>0$ 和实截点 $Z>0$ 记
+\begin{align*}
+ \Delta_b(t)&=f\left(\frac{t+H}{p(b)}\right)
+                   -f\left(\frac{t}{p(b)}\right),\\
+ P_Z(t)&=\sum_{b\le Z}\mu^2(b)\Delta_b(t),\qquad
+ S(t)=P_Y(t),\qquad U_Z(t)=P_{2Z}(t)-P_Z(t).
+\end{align*}
+这里以 $Z$ 为上界的整数和止于 $\lfloor Z\rfloor$。令
+\begin{equation}\label{eq:cut}
+ B_i=R^{41}2^i,\quad
+ J=\min\{j\in\mathbb Z_{\ge0}:p(B_j)\ge12T\},\quad
+ B=B_J,\qquad N=\lfloor B\rfloor .
+\end{equation}
+由于 $B_j\to\infty$，最小值存在。对 $i<J$ 有 $p(B_i)<12T$。
+若 $J>0$，则 $2^{J-1}\le B_{J-1}\le p(B_{J-1})<12T$，
+用 $\log 2\ge1/2$ 即得 $J\le3\Lambda$。$J=0$ 时也成立。
+又 $B\ge2$，故 $N\ge B/2$。利用 $p(2)\le4$ 得
+\[
+ p(N)\ge p(B)/4\ge3T\ge t+H
+       \qquad(T\le t\le\sqrt2 T).
+\]
+因此在 \eqref{eq:count} 中两个端点可用同一个 $N$。
+将每个下取整拆成自变量与 $f$ 之和，再将相邻区间 $(B_i,2B_i]$ 相接，得到恒等式
+\begin{align}
+ Q((t+H)^2)-Q(t^2)-KH&=S(t)+U(t),\label{eq:split}\\
+ U(t)&=\sum_{0\le i<J} U_{B_i}(t)+\beta_N,\qquad
+ \beta_N=H\left(\sum_{b\le N}\frac{\mu^2(b)}{p(b)}-K\right).
+ \label{eq:remainder}
+\end{align}
+特别地，$\beta_N\le0$。由 $\sqrt{N+1}\ge T^{1/3}$ 及 \eqref{eq:Ktail}
+可得 $|\beta_N|\le6H/T^{1/3}$。
+
+下面分别证明
+\begin{align}
+ \ET(U)&\ll \Lambda^7
+       \left(\frac{H}{R^{41/2}}+\frac{H^2}{T^{2/3}}\right),
+       \label{eq:large}\\
+ \ET(S)&=D_R+O\bigl(R^{39}(1+\log R)^2\bigr),\qquad
+ D_R=\sum_{b\le Y}\mu^2(b)F\left(\frac H{p(b)}\right),
+       \label{eq:small}\\
+ \frac{D_R}{R^{40}}&\longrightarrow\VV\qquad(R\to\infty).
+       \label{eq:diag}
+\end{align}
+式 \eqref{eq:params} 的尺度选择来自临界点 $b=R^{40}$，
+此时 $H/p(b)=1$。将分界点 $Y$ 取为临界点的 $R$ 倍，
+\eqref{eq:large} 中的第一项 $H/\sqrt Y$ 便降为 $R^{40-1/2}$。
+傅里叶截点 $M$ 既要使 $Y^2/M$ 足够小，又要使相近的频率对足够稀疏。
+按上述选取，第 \ref{sec:fourier} 节和第 \ref{sec:spacing} 节中的这两项误差
+分别为 $O(R^{36})$ 和 $O(R^{39}(1+\log R)^2)$。
+
+\section{在一段底数上扣除连续密度}\label{sec:band}
+
+对 $0<a\le b$，用下式定义有限符号测度在有界 Borel 函数 $g$ 上的作用
+\begin{equation}\label{eq:D}
+ D_{a,b}(g)=\sum_{\lfloor a\rfloor<n\le\lfloor b\rfloor}g(n)
+                  -\int_a^b g(u)\,du .
+\end{equation}
+需要指明作用变量时写 $D_{a,b}^u$。对 $Z\ge1$，在 $Z<b\le2Z$ 中展开
+\eqref{eq:mobius} 的第一式。对每个满足 $d^2\le\lfloor2Z\rfloor$ 的 $d$，
+令 $W_d=d^2$，$L_d=Z/d^2$。于是 $1/2\le L_d\le Z$ 且 $W_dL_d=Z$。定义
+\begin{equation}\label{eq:box}
+ \mathcal A_{L,W}(t)=D_{L,2L}^u\Delta_{Wu}(t),\qquad
+ C_{L,W}(t)=\int_L^{2L}\Delta_{Wu}(t)\,du .
+\end{equation}
+代入 $b=d^2n$ 后得到
+\begin{equation}\label{eq:band-split}
+ U_Z(t)=\sum_{d^2\le\lfloor2Z\rfloor}
+          \mu(d)\bigl(\mathcal A_{L_d,W_d}(t)+C_{L_d,W_d}(t)\bigr).
+\end{equation}
+事实上，$Z<d^2n\le2Z$ 等价于 $L_d<n\le2L_d$。
+对 $z\ge0$，$\lfloor z/d^2\rfloor$ 与 $\lfloor\lfloor z\rfloor/d^2\rfloor$
+都等于不超过 $z$ 的 $d^2$ 的正倍数个数。故两端的取整均精确，亦涵盖 $L_d=1/2$。
+
+式 \eqref{eq:box} 的连续项较小，因为伸缩变换对有界函数积分的影响可由端点位移控制。
+具体地，设 $r>0$，$0<a\le b$，$g$ 可测且 $|g|\le1$。
+使用有向积分，换元给出
+\begin{align}
+ \int_a^b\bigl(g(ru)-g(u)\bigr)\,du
+ &=\int_b^{rb}g(v)\,dv-\int_a^{ra}g(v)\,dv
+        -(r-1)\int_a^b g(ru)\,du ,\notag\\
+ \left|\int_a^b\bigl(g(ru)-g(u)\bigr)\,du\right|
+ &\le 2b|r-1| .\label{eq:dilation}
+\end{align}
+三项的界分别为 $b|r-1|$、$a|r-1|$ 和 $(b-a)|r-1|$。
+对 $t\ge T>0$，取
+\[
+ r=\left(\frac{t}{t+H}\right)^{2/3},\quad
+ g(u)=f\left(\frac{t}{p(Wu)}\right),\quad h=\frac HT .
+\]
+此时 $g(ru)-g(u)=\Delta_{Wu}(t)$，且
+$0\le1-r\le1-t/(t+H)\le h$。于是
+\begin{equation}\label{eq:fill}
+ |C_{L,W}(t)|\le4hL .
+\end{equation}
+
+对另一项，在底数方向扣去连续长度后，每段的均方只需付出一次长度因子 $L$。
+\begin{proposition}\label{prop:block}
+设 $T\ge1$，$0<H\le T/16$，$L\ge1/2$，$W\ge1$，
+且 $p(WL)\le16T$。令 $A=T/p(WL)$，则
+\begin{equation}\label{eq:block}
+ \ET(\mathcal A_{L,W})\ll hAL\bigl(1+\log(2+T+L)\bigr)^3 .
+\end{equation}
+\end{proposition}
+
+这里 $A$ 是 $a^2b^3$ 中计数变量 $a$ 的自然长度尺度。
+将两份计数变量配对、两份底数变量配对，便能得到含因子 $AL$ 的界。
+我们先证明单对变量所需的估计。
+
+\section{周期增量与移动端点}\label{sec:max}
+
+下文两次换元都会产生长度随起点变化的窗口，二者可用同一个平均不等式处理。
+
+\begin{lemma}\label{lem:bridge}
+对 $\RR$ 上的有界 Borel 函数 $G$，记 $J_G(x,s)=G(x+s)-G(x)$。
+若 $d>0$ 且 $0\le y-x\le d$，则
+\begin{equation}\label{eq:bridge}
+ d\,|G(y)-G(x)|^2
+ \le 2\int_0^{2d}\bigl(|J_G(x,s)|^2+|J_G(y,s)|^2\bigr)\,ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+在两值之间插入 $G(y+v)$，应用 $(a-b)^2\le2a^2+2b^2$，
+对 $0<v\le d$ 积分。相对于 $x$ 与 $y$ 的位移分别为 $y-x+v$ 与 $v$，
+两个位移区间均包含在 $(0,2d]$ 中。
+\end{proof}
+
+\subsection{周期协方差}
+
+对正整数 $n$ 和 $s\ge0$，令
+\[
+ j_n(x,s)=f(n(x+s))-f(nx).
+\]
+它对 $x$ 在单位周期上的平均值为零。恒等式
+$f(z+w)-f(z)=\ind_{\{\{z\}\ge1-\{w\}\}}-\{w\}$ 对 $\{w\}=0$ 也成立，故
+\begin{equation}\label{eq:one-jump}
+ \int_0^1 j_n(x,s)^2\,dx=F(ns),\qquad
+ \int_0^1 |j_n(x,s)|\,dx=2F(ns)\le2ns .
+\end{equation}
+将 $[0,1)$ 等分为 $n$ 段即见 $\{nx\}$ 在 $[0,1)$ 上均匀分布。
+
+\begin{lemma}\label{lem:cov}
+设 $n,m$ 为正整数，$g=\gcd(n,m)$，$P=nm/g$。
+则对所有 $s\ge0$，
+\begin{equation}\label{eq:cov}
+ \int_0^1 j_n(x,s)j_m(x,s)\,dx
+    =\frac{g^2}{nm}F(Ps)\le gs .
+\end{equation}
+\end{lemma}
+\begin{proof}
+对任意正整数 $k$，有
+\begin{equation}\label{eq:grid-saw}
+ \sum_{j=0}^{k-1} f(z+j/k)=f(kz)-\frac{k-1}{2}.
+\end{equation}
+将 $z$ 化到模一的基本区间。$\{z\}$ 的 $k$ 个平移中恰有
+$\lfloor k\{z\}\rfloor$ 个达到或超过 $1$。从下取整之和中减去各平移值之和，
+即得公式，恰等于 $1$ 的情形也已计入。
+
+写成 $n=gk$，$m=g\ell$，其中 $(k,\ell)=1$，故 $P=gk\ell$。
+对 $0\le j<P$ 将被积函数按 $x\mapsto x+j/P$ 平移后取平均。
+由周期性，积分值保持不变。$j_n$ 中两个 $f$ 的自变量均增加 $j/\ell$，
+$j_m$ 中则均增加 $j/k$。模 $\ell$ 和模 $k$ 的每个余数对恰好出现 $g$ 次。
+这是中国剩余定理在此处的具体形式。事实上，由互素性，两个余数都相同当且仅当
+模 $k\ell$ 同余，再数余数对的个数即可。因此乘积的平均等于两个平均的乘积。
+由 \eqref{eq:grid-saw}，两平均分别为 $j_P(x,s)/\ell$ 与 $j_P(x,s)/k$。
+应用 \eqref{eq:one-jump} 即得等式，不等式来自 $F(Ps)\le Ps$。
+\end{proof}
+
+对 \eqref{eq:cov} 中的积分，只用一组余数也能得到下文所需的上界 $2gs$。
+由 B\'ezout 等式，取整数 $u,v$ 使 $u\ell+vk=1$。
+按 $c=u/n$ 平移保持 $j_n$ 不变，且 $mc\equiv 1/k\pmod1$。
+对 $k$ 个平移 $jc$ 取平均后，$j_m$ 变为 $j_P/k$，其绝对值至多为 $1/k$。
+与 $|j_n|$ 相乘后积分，再用 \eqref{eq:one-jump} 即可。
+这一推导只需用到 \eqref{eq:grid-saw} 左端在任意两点的取值之差的绝对值至多为一。
+
+\subsection{伸缩增量的极大不等式}
+
+固定区间 $I=(1/1024,1024]$。对正整数的有限集 $E$ 记
+\[
+ S_E(x)=\sum_{n\in E}f(nx),\qquad
+ \Gamma(E)=\sum_{n,m\in E}\gcd(n,m).
+\]
+展开平方并用刚才证明的上界 $2gs$，得到
+\[
+ \int_0^1 |J_{S_E}(x,s)|^2\,dx\le 2s\,\Gamma(E)\qquad(s\ge0).
+\]
+若 $1\le q\le2$ 且 $c$ 为 $1$ 或 $q$，作代换 $y=cx$。
+因为 $cI\subset(0,2048]$ 且 $1/c\le1$，由周期性，
+$|J_{S_E}(cx,s)|^2$ 在 $I$ 上的积分至多为 $4096s\,\Gamma(E)$。
+对 $q>1$，在引理 \ref{lem:bridge} 中取 $y=qx$ 和 $d=1024(q-1)$。
+对 $x$ 积分并交换非负积分次序。由于 $s$ 在 $0$ 至 $2d$ 上的积分等于 $2d^2$，
+除以 $d$ 后得到
+\begin{equation}\label{eq:fixed}
+ \int_I |S_E(qx)-S_E(x)|^2\,dx\ll (q-1)\Gamma(E).
+\end{equation}
+当 $q=1$ 时左端为零。
+
+\begin{lemma}\label{lem:max}
+对正整数 $N$ 和 $1\le q\le2$，令
+\[
+ M_N(q,x)=\max_{0\le j\le N}
+       \left|\sum_{1\le n\le j}\bigl(f(qxn)-f(xn)\bigr)\right| .
+\]
+则
+\begin{equation}\label{eq:max}
+ \int_I M_N(q,x)^2\,dx
+ \ll (q-1)N^2\bigl(1+\log(2+N)\bigr)^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+在所有不小于 $N$ 的 $2$ 的幂中取最小者 $P=2^k$，故 $P<2N$。
+在第 $r$ 层（$0\le r\le k$），把 $\{1,\ldots,P\}$ 分成整数块
+$(j2^r,(j+1)2^r]$，记这一划分为 $\mathcal D_r$。
+将前缀长度写成二进制，按从大到小的次序依次取块。
+每次的起点均为下一块长度的倍数，故每个前缀都可拆成互不相交的块，每层至多一块。
+由 Cauchy--Schwarz 不等式，$M_N(q,x)^2$ 不超过
+\[
+ (k+1)\sum_{r=0}^k\ \sum_{E\in\mathcal D_r}
+             |S_E(qx)-S_E(x)|^2 .
+\]
+此界对所有前缀同时有效。同一层各块互不相交，故该层的 $\Gamma(E)$ 之和
+至多为 $\Gamma(\{1,\ldots,P\})$。最大公因数本身就是一个公因数，故
+\[
+ \sum_{n,m\le P}\gcd(n,m)
+ \le\sum_{d\le P}d\left\lfloor\frac Pd\right\rfloor^2
+ \le P^2\sum_{d\le P}\frac1d\le P^2(1+\log P).
+\]
+逐层应用 \eqref{eq:fixed}，所得极大函数的平方积分为
+$O((q-1)(k+1)^2 P^2(1+\log P))$。代入 $k=\log P/\log 2$ 及
+$P<2N$ 即得 \eqref{eq:max}。
+\end{proof}
+
+\section{比值相关估计}\label{sec:ratio}
+
+在两个变量上使用同一测度 \eqref{eq:D}。对 $x>0$ 和 $q\ge1$ 记
+\begin{equation}\label{eq:ratio}
+ \rho_{a,b}(q,x)
+    =D_{a,b}^u D_{a,b}^v\,\ind_{(xu,qxu]}(v).
+\end{equation}
+式 \eqref{eq:ratio} 的左开右闭约定决定了落在窗口端点的原子如何计数。
+
+\begin{proposition}\label{prop:ratio}
+设 $0<a\le b\le256a$，$b\ge1/2$，$1\le q\le2$。
+对 $I=(1/1024,1024]$ 以外的 $x>0$，有 $\rho_{a,b}(q,x)=0$，且
+\begin{equation}\label{eq:ratio-bound}
+ \int_I |\rho_{a,b}(q,x)|^2\,dx
+ \ll(q-1)b^2\bigl(1+\log(2+b)\bigr)^3 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+若 $u,v\in(a,b]$ 且示性函数非零，则 $x<v/u\le qx$ 且
+$1/256\le v/u\le256$，故支集满足要求。
+为计算内层积分，令 $C(y)=\max(a,\min(y,b))$。
+区间 $(a,b]$ 与 $(xu,qxu]$ 的交为 $(C(xu),C(qxu)]$，
+两端相等时为空集。因此对 $u\in(a,b]$，内层的值为
+\begin{align*}
+ v_x(u)&=\lfloor C(qxu)\rfloor-\lfloor C(xu)\rfloor
+                        -C(qxu)+C(xu)\\
+       &=f(C(qxu))-f(C(xu)).
+\end{align*}
+对 $g(u)=f(C(xu))$ 应用 \eqref{eq:dilation}，
+可知外层测度的连续部分绝对值至多为 $2b(q-1)$。
+由于 $q-1\le1$，它在 $I$ 上的平方积分为 $O((q-1)b^2)$。
+
+对 $a<n\le b$，用下式代替 $v_x(n)$，
+\[
+ v_x^*(n)=\ind_{(a,b]}(xn)\bigl(f(qxn)-f(xn)\bigr).
+\]
+若二者不同，则 $c=a,b$ 中至少有一个满足 $xn\le c<qxn$。
+事实上，当 $xn\le a$ 时，只要 $qxn\le a$，两值均为零。
+当 $a<xn\le b$ 时，只要 $qxn\le b$，两值相同。
+当 $xn>b$ 时，两值又同为零。由 $-1<f\le0$，每一项的差的绝对值至多为 $2$。
+对固定的 $c$，在 $I$ 上发生越界必有
+\[
+ c/n-1024(q-1)<x\le c/n ,
+\]
+因为 $0\le c/n-x<(q-1)x$。这也涵盖 $xn=c$ 的情形。
+对每个 $n$，两个例外区间之并的长度至多为 $2048(q-1)$。
+指标个数至多为 $b$。由 Cauchy--Schwarz 不等式，
+\[
+ \int_I\left|\sum_{a<n\le b}(v_x(n)-v_x^*(n))\right|^2dx
+ \le b\sum_{a<n\le b}\int_I|v_x(n)-v_x^*(n)|^2dx
+ \ll (q-1)b^2 .
+\]
+固定 $x$ 后，余下的指标是 $(a,b]\cap(a/x,b/x]$ 中的整数。
+相应的和是两个长度至多为 $\lfloor b\rfloor$ 的前缀和之差。
+若 $\lfloor b\rfloor\ge1$，其绝对值至多为 $2M_{\lfloor b\rfloor}(q,x)$，
+否则和为零。应用引理 \ref{lem:max}，再由
+$(r+s+t)^2\le3(r^2+s^2+t^2)$ 合并三项即得结论。
+\end{proof}
+
+\section{对数变窗与混合卷积的平方积分}\label{sec:block}
+
+\subsection{长度可变的窗口}
+
+设 $T>0$，$0<H\le T$，$h=H/T$。假设有界 Borel 函数 $G$ 满足
+\[
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz\le M_0
+                \qquad(0<s\le2h).
+\]
+则
+\begin{equation}\label{eq:log-bridge}
+ \ET\bigl(t\mapsto G(\log(t+H))-G(\log t)\bigr)\le96M_0 .
+\end{equation}
+事实上，$0<\log(t+H)-\log t\le H/t\le h$。
+在 \eqref{eq:bridge} 中取 $d=h$，以这两个对数值为端点。
+对 $c=0,H$ 分别作代换 $z=\log(t+c)$，则 $dt=(t+c)\,dz$，
+且在取样区间上有
+\[
+ \frac{2t}{T^2}\,dt=\frac{2t(t+c)}{T^2}\,dz\le12\,dz .
+\]
+交换非负积分次序，把 $z$ 的积分区间扩大到 $\RR$，再将两个 $c$ 对应的界相加。
+所得上界为 $(2/h)\cdot 2\cdot 12\cdot(2h)M_0$，即为所求。
+
+\subsection{两个符号测度的恒等式}
+
+用 $\gamma$ 表示 $D_{a,b}$ 在映射 $\lambda(u)=k\log u+c$ 下的像测度，
+其中 $k>0$，$c\in\RR$。对实值有界 Borel 函数定义
+\[
+ P_\gamma^\pm g(z)=D_{a,b}^u\,g(z\pm\lambda(u)).
+\]
+这些算子保持有界性与可测性。由有限测度的 Fubini 定理，它们与平移交换，
+任意选取正负号的两个算子也相互交换。对于整条实轴上的积分，
+用 $(a,b]$ 上计数测度与长度测度之和控制 $D_{a,b}$ 的全变差，
+该正测度的总质量为 $m_{a,b}=\lfloor b\rfloor-\lfloor a\rfloor+b-a$。
+对有界的 $g\in L^1(\RR)$，每个平移的绝对值积分都等于 $\|g\|_1$。于是
+\[
+ \|P_\gamma^\pm g\|_1\le m_{a,b}\|g\|_1,\qquad
+ \int_{\RR}(P_\gamma^-g)(z)v(z)\,dz
+   =\int_{\RR} g(z)(P_\gamma^+v)(z)\,dz
+\]
+对任意有界 Borel 函数 $v$ 均成立。上式等号中，交换次序前的绝对值积分
+至多为 $m_{a,b}\|g\|_1\|v\|_\infty$，平移 $\lambda(u)$ 即得所示伴随关系。
+因而对有界可积的 $g$ 作有限次这样的运算，所得函数也在 $L^2$ 中，
+只需在平方里对一个因子取上界即可。
+
+设 $\Theta(z)=\ind_{[0,\infty)}(z)$，对 $s\ge0$ 令
+$\chi_s(z)=\Theta(z+s)-\Theta(z)=\ind_{[-s,0)}(z)$。给定上述两个测度 $\alpha,\beta$，定义
+\[
+ G=P_\beta^-P_\alpha^-\Theta,\qquad
+ K_{\gamma,s}=P_\gamma^+P_\gamma^-\chi_s .
+\]
+函数 $G$ 有界可测。先对 $G$ 作差，使 $\Theta$ 换成可积函数 $\chi_s$，随后才能
+在全轴积分中使用上述伴随关系。记 $(u,v)=\int_{\RR}u(z)v(z)\,dz$，则
+\begin{align}
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz
+   &= (P_\beta^-P_\alpha^-\chi_s,P_\alpha^-P_\beta^-\chi_s)\notag\\
+   &= (P_\alpha^-\chi_s,P_\alpha^-P_\beta^+P_\beta^-\chi_s)\notag\\
+   &= (K_{\alpha,s},K_{\beta,s})
+    \le\|K_{\alpha,s}\|_2\|K_{\beta,s}\|_2 .\label{eq:mixed}
+\end{align}
+这就在混合卷积的平方积分中将同类变量配对。按 $\chi_s$ 两端的开闭约定，恰有
+\begin{align}
+ K_{\gamma,s}(z)
+  &=D_{a,b}^uD_{a,b}^v\,\ind_{(z+\lambda(u),\,z+s+\lambda(u)]}
+                                         (\lambda(v)),\notag\\
+ K_{\gamma,s}(k\log x)&=\rho_{a,b}(e^{s/k},x)\qquad(x>0).
+                                              \label{eq:log-ratio}
+\end{align}
+第一式正是条件 $-s\le z+\lambda(u)-\lambda(v)<0$。
+平移常数 $c$ 相消，取指数后得到第二式。
+
+\subsection{还原计数窗口}
+
+\begin{proof}[命题 \ref{prop:block} 的证明]
+按下式选取两个测度，其中最后一列给出相应的映射，
+\[
+ \begin{array}{c|c|c}
+   \gamma & (a,b] & \lambda(u)\\ \hline
+   \alpha & (A/16,16A] & \log u\\
+   \beta & (L,2L] & \tfrac32\log u+\tfrac32\log W
+ \end{array}
+ \qquad A=\frac{T}{p(WL)} .
+\]
+当 $T\le t\le\sqrt2 T$ 且 $L<u\le2L$ 时，
+$p(WL)\le p(Wu)\le4p(WL)$ 且 $t+H\le3T$。故
+\[
+ \frac A{16}\le\frac A4\le \frac{t}{p(Wu)}
+      <\frac{t+H}{p(Wu)}\le 3A\le 16A .
+\]
+阶梯函数从 $\log t$ 到 $\log(t+H)$ 的增量恰好选出 $t<vp(Wu)\le t+H$。
+上述不等式保证计数变量的整个窗口都落在指定范围之内。
+对每个这样的 $u$，按 $D_{A/16,16A}^v$ 积分，所得为两个下取整之差减去
+$H/p(Wu)$，即 $\Delta_{Wu}(t)$。再作用 $D_{L,2L}^u$ 即得
+\begin{equation}\label{eq:recover}
+ G(\log(t+H))-G(\log t)=\mathcal A_{L,W}(t).
+\end{equation}
+
+因为 $1/4\le p(WL)\le16T$，有 $1/16\le A\le4T$。
+因此两个区间的端点比分别为 $256$ 与 $2$，上端点 $16A,2L$ 均至少为 $1$。
+当 $0<s\le2h$ 且 $1\le k\le2$ 时，$s/k\le1/8$。
+由 $e^{-v}\ge1-v$ 得
+\[
+ 1\le q=e^{s/k}\le (1-s/k)^{-1}\le2,\qquad q-1\le 4h .
+\]
+由 \eqref{eq:log-ratio} 与命题 \ref{prop:ratio} 的支集结论，
+可作代换 $z=k\log x$ 并应用 \eqref{eq:ratio-bound}。对这两个测度均有
+\begin{equation}\label{eq:one-axis}
+ \|K_{\gamma,s}\|_2^2
+  =\int_I |\rho_{a,b}(q,x)|^2\frac{k\,dx}{x}
+  \ll h b^2\bigl(1+\log(2+b)\bigr)^3 ,
+\end{equation}
+因为在 $I$ 上有 $k/x\le2048$。将 $b=16A$ 和 $b=2L$ 分别代入
+\eqref{eq:one-axis}。由 $16A\le64T$，两个取三次方前的对数因子均为
+$O(1+\log(2+T+L))$。将两个界分别开方后代入 \eqref{eq:mixed}，
+对 $0<s\le2h$ 一致得到
+\[
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz
+   \ll hAL\bigl(1+\log(2+T+L)\bigr)^3 .
+\]
+结合 \eqref{eq:log-bridge} 和 \eqref{eq:recover} 即得 \eqref{eq:block}。
+\end{proof}
+
+\section{大底数段的合并}\label{sec:fold}
+
+\begin{proposition}\label{prop:band}
+若 $T\ge1$，$0<H\le T/16$，$Z\ge1$ 且 $p(Z)\le16T$，则
+\begin{equation}\label{eq:band}
+ \ET(U_Z)\ll\Lambda^5
+              \left(\frac{H}{\sqrt Z}+\left(\frac{HZ}{T}\right)^2\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+在 \eqref{eq:band-split} 中用 $L_d=Z/d^2$ 和 $W_d=d^2$。
+对和中每一项，均有 $L_d\le Z\le p(Z)\le16T$ 和
+$1+\log(2+T+L_d)\le\Lambda$。此时 \eqref{eq:block} 中的因子为
+\[
+ \frac{H}{T}\frac{T}{p(W_dL_d)}L_d
+       =\frac{H}{\sqrt Z\,d^2}.
+\]
+下两式中 $d$ 的范围均为 $d^2\le\lfloor2Z\rfloor$。
+有 $\sum_d 1/d\le1+\log(2Z)\le\Lambda$。
+在 \eqref{eq:sum} 中选取 $w_d=1/d$，由命题 \ref{prop:block} 与 $|\mu(d)|\le1$ 得
+\begin{align*}
+ \ET\Bigl(\sum_d\mu(d) \mathcal A_{L_d,W_d}\Bigr)
+  &\le\left(\sum_d\frac1d\right)\sum_d d\,\ET(\mathcal A_{L_d,W_d})\\
+  &\ll \frac H{\sqrt Z}\Lambda^3\left(\sum_d\frac1d\right)^2
+   \le \frac H{\sqrt Z}\Lambda^5 .
+\end{align*}
+对连续部分，\eqref{eq:fill} 给出逐点界
+\[
+ \left|\sum_d\mu(d) C_{L_d,W_d}(t)\right|
+   \le\frac{4HZ}{T}\sum_d\frac1{d^2}
+   \le\frac{4HZ}{T}\Lambda .
+\]
+对此界取平方，再在 \eqref{eq:band-split} 中应用 $(u+v)^2\le2u^2+2v^2$。
+\end{proof}
+
+现在回到 \eqref{eq:cut} 中的最小截点。对于每个 $i<J$，
+相应左端点 $Z=B_i$ 均满足
+\[
+ R^{41}\le Z,\qquad p(Z)<12T\le16T,\qquad Z\le16T^{2/3}.
+\]
+因此可对每个这样的 $Z$ 应用命题 \ref{prop:band}。
+在 \eqref{eq:band} 中代入上述界，得到各段均方的统一上界为下式的绝对常数倍，
+\[
+ \Lambda^5\left(\frac H{R^{41/2}}+\frac{H^2}{T^{2/3}}\right).
+\]
+在 \eqref{eq:sum} 中取等权，$J$ 段之和的均方至多为上述界的 $J^2$ 倍，
+空和时也成立。利用 $J\le3\Lambda$ 和
+$\ET(\beta_N)=\beta_N^2\le36H^2/T^{2/3}$，由 \eqref{eq:remainder}
+得 \eqref{eq:large}。由于 $\Lambda\asymp\log(2T)$，也可写为
+\[
+ \ET(U)\ll\log^7(2T)
+      \left(\frac H{R^{41/2}}+\frac{H^2}{T^{2/3}}\right).
+\]
+七个对数因子中，三个来自比值相关估计，两个来自平方因子求和，
+另两个来自各底数段的合并。
+
+\section{小底数段的有限傅里叶逼近}\label{sec:fourier}
+
+本节保留原积分区间与权 $2t/T^2$。所需的两个三角级数计算分别给出
+单位周期上的均方误差和对角项的绝对收敛展开。
+
+\subsection{单位周期公式}
+
+连续周期函数 $B_2(z)=\{z\}^2-\{z\}+1/6$ 的平均值为零。
+由关于 $1/2$ 的对称性，它与正弦的积分为零。对 $m\ge1$ 分部积分两次得
+\[
+ \int_0^1 B_2(z)\cos(2\pi mz)\,dz
+  =-\frac1{2\pi m}\int_0^1(2z-1)\sin(2\pi mz)\,dz
+  =\frac{2}{(2\pi m)^2}.
+\]
+因此
+\[
+ B_2(z)=\sum_{m\ge1}\frac{\cos(2\pi mz)}{\pi^2m^2}.
+\]
+这里可直接验证级数等式。右端绝对且一致收敛，它与 $B_2$ 之差是所有傅里叶系数
+均为零的连续周期函数。将此差函数在单位周期上与下列函数作卷积，
+\[
+ \Phi_N(v)=\frac1N\left|\sum_{j=0}^{N-1}e^{2\pi i jv}\right|^2
+\]
+有限展开表明卷积恒为零。由正交性，非负核 $\Phi_N$ 的积分为一。
+当 $0<\eta<1/2$ 时，几何级数公式给出它在 $\eta\le |v|\le1/2$
+上的界 $1/(N\sin^2(\pi\eta))$。在 $|v|<\eta$ 上用差函数的一致连续性，
+在其余部分用此界，可知卷积一致趋于差函数本身。故级数等式处处成立，亦包括整数点。
+
+取 $z=0$ 得 $\sum_{m\ge1}m^{-2}=\pi^2/6$。
+用零点处的值减去 $z$ 处的值，得到
+\begin{equation}\label{eq:F}
+ F(z)=\sum_{m\ge1}\frac{a_m(z)^2}{2},\qquad
+ a_m(z)=\frac{2\sin(\pi mz)}{\pi m},\qquad |a_m(z)|\le\frac2m .
+\end{equation}
+与 $\int_M^\infty v^{-2}\,dv$ 比较可知 $m>M$ 部分至多为 $2/M$。
+
+这一归一化与 \cite[命题 1]{ChanII} 的对角项一致。
+事实上，对任意截点 $Z>0$ 都有
+\[
+ 2H^2\sum_{b\le Z}\frac{\mu^2(b)}{b^3}
+       \sum_{m\ge1}\sinc^2\!\left(\frac{\pi mH}{p(b)}\right)
+  =\sum_{b\le Z}\mu^2(b)F\left(\frac{H}{p(b)}\right).
+\]
+Chan 在该命题中取 $Z=H^{2/3+\eta}$。本文取 $Z=Y$，即得 \eqref{eq:small} 中的 $D_R$。
+
+对锯齿函数令
+\[
+ P_M^*(z)=\sum_{m=1}^M\frac{\sin(2\pi mz)}{\pi m},\qquad
+ r_M(z)=f(z)+\tfrac12-P_M^*(z).
+\]
+在 $[0,1)$ 上，$f(z)+1/2=1/2-z$，其平方积分为 $1/12$。
+分部积分得 $\int_0^1(1/2-z)\sin(2\pi mz)\,dz=1/(2\pi m)$。
+积化和差公式给出不同正弦项的正交性，每项的平方积分均为 $1/2$。
+展开有限和的平方得
+\begin{equation}\label{eq:resid}
+ \int_0^1 r_M(z)^2\,dz
+   =\frac1{12}-\sum_{m=1}^M\frac1{2\pi^2m^2}
+   =\sum_{m>M}\frac1{2\pi^2m^2}\le\frac1M .
+\end{equation}
+$r_M$ 在每个跳点都按下取整函数的实际取值定义。
+
+\subsection{保留原区间与积分权}
+
+若非负函数 $g$ 的周期为一，单周期积分为 $c$，则在长度为 $\ell$ 的区间上
+将积分拆成整周期与余段，可知总积分至多为 $(\ell+1)c$。
+对 $0<p_0\le T$ 与任意实数 $v$，用 $4/T$ 控制密度并换元得到
+\[
+ \avg{g(t/p_0+v)}\le\frac{4p_0}T
+         \left(\frac{(\sqrt2-1)T}{p_0}+1\right)c\le 8c .
+\]
+记 $\mathcal B=\{b\le Y\mid \mu^2(b)=1\}$。对 $b\in\mathcal B$，
+有 $p(b)\le R^{123/2}\le R^{62}\le T$。令
+\begin{align}
+ w_\lambda(t)&=\cos\bigl(2\pi\lambda(t+H/2)\bigr),\qquad
+ \lambda_{b,m}=\frac m{p(b)},\notag\\
+ P(t)&=\sum_{m=1}^{M}\sum_{b\in\mathcal B}
+         a_m\!\left(\frac H{p(b)}\right)w_{\lambda_{b,m}}(t).
+         \label{eq:poly}
+\end{align}
+在 $(t+H)/p(b)$ 与 $t/p(b)$ 两端作正弦差，再除以 $\pi m$，
+恰好得到 \eqref{eq:poly} 的一项。因此 $S-P$ 为 $r_M$ 在这两端的差对 $b$ 的和。
+对 $r_M^2$ 分别取 $v=0,H/p(b)$ 应用上面的周期积分界。
+由 \eqref{eq:resid}，每个端点的均方至多为 $8/M$，每个差的均方至多为 $32/M$。
+利用 \eqref{eq:sum} 以及 $M\ge R^{46}/2$，得到
+\begin{equation}\label{eq:error}
+ \ET(S-P)\le\frac{32Y^2}{M}\le64R^{36}.
+\end{equation}
+
+由 \eqref{eq:avg} 的归一化有 $\avg{w_0}=1$。对 $\lambda\ne0$，分部积分得
+\[
+ 2\pi|\lambda|\left|\int_T^{\sqrt2 T}2t\,w_\lambda(t)\,dt\right|
+ \le 2(\sqrt2+1)T+2(\sqrt2-1)T\le 8T .
+\]
+右侧第一项控制端点项，第二项来自 $2t$ 的导数。结合 $|w_\lambda|\le1$ 可得
+\begin{equation}\label{eq:weight}
+ |\avg{w_\lambda}|
+   \le8\min\left(1,\frac1{T|\lambda|}\right)\qquad(\lambda\ne0).
+\end{equation}
+在 \eqref{eq:poly} 的平方中，每个余弦乘积等于
+$(w_{\lambda-\nu}+w_{\lambda+\nu})/2$。
+所有和频率都满足 $\lambda+\nu\ge R^{-62}$。下面估计接近零的非零差频率。
+
+\section{计入重数的频率间距估计}\label{sec:spacing}
+
+对 $b,d\in\mathcal B$ 和 $m,n\ge1$，有
+\begin{equation}\label{eq:inject}
+ \lambda_{b,m}=\lambda_{d,n}
+ \quad\Longleftrightarrow\quad (b,m)=(d,n) .
+\end{equation}
+事实上，频率相等给出 $m^2d^3=n^2b^3$。将各素因子的指数模二化简，
+由于 $b,d$ 均无平方因子，必有 $b=d$，再由正性得 $m=n$。
+频率接近但不相等时，需要对未约分的分数计数。
+
+\begin{lemma}\label{lem:pack}
+设 $\mathcal P$ 为正整数对 $(b,d)$ 的有限集，满足 $b\le Y$，
+$\ell\le d/b\le v$ 且 $\gcd(b,d)\le G$，其中 $\ell\le v$，$G\ge0$。则
+\begin{equation}\label{eq:pack}
+ \#\mathcal P\le Y^2(v-\ell)+G .
+\end{equation}
+\end{lemma}
+\begin{proof}
+给每对整数赋予正整数
+\[
+ \left\lfloor Y^2(d/b-\ell)\right\rfloor+\gcd(b,d).
+\]
+若两对 $(b,d),(c,e)$ 满足 $d/b<e/c$，则 $be-cd$ 是
+$\gcd(b,d)$ 的正倍数。因此
+\[
+ Y^2(e/c-d/b)=\frac{Y^2}{bc}(be-cd)\ge\gcd(b,d).
+\]
+第二对的下取整项已经不小于第一对所赋的整数，加上第二对的最大公因数后便严格大于它。
+若斜率相同，约分后的分子和分母固定，最大公因数就能确定原整数对。
+故此赋值为单射，而所有赋值都不超过 $Y^2(v-\ell)+G$。
+\end{proof}
+
+\begin{lemma}\label{lem:spacing}
+设 $R\ge2$，$T\ge R^{120}$ 且 $1\le m,n\le M$。
+记 $z_{b,d}=T|\lambda_{b,m}-\lambda_{d,n}|$，则
+\begin{equation}\label{eq:spacing}
+ \sum_{\substack{b,d\in\mathcal B\\(b,m)\ne(d,n)}}
+        \min(1,1/z_{b,d})\le1320 R^{39}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+固定 $u\ge1$。对和中满足 $z_{b,d}\le u$ 的一对，令
+$g=\gcd(b,d)$，$\Delta=|\lambda_{b,m}-\lambda_{d,n}|$。
+非零整数 $m^2d^3-n^2b^3$ 被 $g^3$ 整除。分解平方差可得
+\begin{align*}
+ g^3&\le |m^2d^3-n^2b^3|\\
+    &=\Delta\bigl(mp(b)d^3+np(d)b^3\bigr)
+      \le \frac{u}{R^{120}}\,2R^{46+62+123}
+       =2uR^{111}.
+\end{align*}
+特别地 $g\le2uR^{37}$。为确定斜率所在区间，令
+$a=(n/m)^{1/3}$，$y=\sqrt{d/b}$。由于 $(ma)^3=m^2n$，有 $ma\ge1$。
+所以 $y+a\le m(y^2+ay+a^2)$，从而
+\[
+ |d/b-a^2|=|y-a|(y+a)
+       \le |my^3-n|=p(d)\Delta\le u/R^{58}.
+\]
+在引理 \ref{lem:pack} 的 \eqref{eq:pack} 中取区间宽度 $2u/R^{58}$，
+得到此类整数对的个数 $N(u)$ 满足
+\begin{equation}\label{eq:near}
+ N(u)\le2uR^{82-58}+2uR^{37}\le4uR^{37}.
+\end{equation}
+
+式 \eqref{eq:near} 已计入同一条有理射线上的不同整数对。
+将求和分成 $z_{b,d}\le1$、$2^j<z_{b,d}\le2^{j+1}$（$0\le j<k$）
+和 $z_{b,d}>2^k$ 三部分。整数对的总数至多为 $R^{82}$。
+对任意正整数 $k$，\eqref{eq:spacing} 左端至多为
+\[
+ N(1)+\sum_{j=0}^{k-1}2^{-j}N(2^{j+1})+2^{-k}R^{82}
+      \le 4R^{37}(1+2k)+2^{-k}R^{82}.
+\]
+取 $k=82\lceil R\rceil$。由 $2^{\lceil R\rceil}\ge R$ 得 $2^k\ge R^{82}$，
+又 $k\le164R$。故上式至多为 $1316R^{38}+1\le1320R^{39}$。
+\end{proof}
+
+\subsection{傅里叶乘积求和}
+
+展开 $\ET(P)$，由 \eqref{eq:inject}，零差频率的贡献为
+\[
+ D_{R,M}=\sum_{b\in\mathcal B}\sum_{m=1}^M
+                    \frac12a_m(H/p(b))^2 .
+\]
+因子 $1/2$ 来自余弦的积化和差，且 $\avg{w_0}=1$。
+据 \eqref{eq:F}，有 $0\le D_R-D_{R,M}\le2Y/M\le4R^{39}$。
+固定 $m,n$，由 \eqref{eq:weight}、引理 \ref{lem:spacing} 和 $|a_m|\le2/m$，
+其余差频率的贡献绝对值至多为 $16\cdot1320 R^{39}/(mn)$。
+由于 $T(\lambda_{b,m}+\lambda_{d,n})\ge R^{58}$，
+和频率的贡献绝对值至多为 $16R^{82}R^{-58}/(mn)$，
+这里也计入了 $(b,m)=(d,n)$ 的项。因此存在绝对常数 $C_0>0$ 使
+\begin{equation}\label{eq:poly-error}
+ |\ET(P)-D_{R,M}|\le C_0 R^{39}(1+46\log R)^2 ,
+\end{equation}
+
+因为 $\sum_{m\le M}1/m\le1+\log M\le1+46\log R$。
+最后在 \eqref{eq:perturb} 中取 $g=P$，$u=S-P$，$\delta=R^{-2}$。
+记 $E=|\ET(P)-D_R|$。利用 $0\le D_R\le Y$、\eqref{eq:error} 和
+\eqref{eq:poly-error} 可得
+\begin{align*}
+ |\ET(S)-D_R|
+ &\le E+R^{-2}(D_R+E)+(1+R^2)64R^{36}\\
+ &\le 2E+129R^{39}
+ \le \bigl(2C_0(1+46\log R)^2+137\bigr)R^{39}.
+\end{align*}
+这就对所有 $T\ge R^{120}$ 一致证明了 \eqref{eq:small}。
+
+\section{对角和的极限}\label{sec:diag}
+
+由于 $H=R^{60}$，自变量 $H/p(b)$ 等于 $(b/R^{40})^{-3/2}$。
+对 $v>0$ 令
+\[
+ \psi(v)=F(v^{-3/2}),\qquad E_0(v)=\min(1,v^{-3/2}).
+\]
+在整数点处，$F$ 的左右极限都等于零，故 $F$ 连续，$\psi$ 在 $(0,\infty)$
+上连续。尽管 $\psi$ 在零点处振荡，由 $y\ge0$ 时 $F(y)\le\min(1,y)$ 可知
+$0\le\psi(v)\le E_0(v)$，而单调不增的控制函数 $E_0$ 的积分为 $3$。
+
+\subsection{平方因子与变网格}
+
+对 \eqref{eq:small} 中的有限对角和应用 \eqref{eq:mobius}。
+对每个 $d\ge1$ 记 $s_d=R^{40}/d^2$，得到精确公式
+\begin{equation}\label{eq:mesh}
+ \frac{D_R}{R^{40}}=
+    \sum_{d\ge1}\frac{\mu(d)}{d^2}
+       \left(\frac1{s_d}\sum_{1\le n\le\lfloor Rs_d\rfloor}
+                \psi(n/s_d)\right).
+\end{equation}
+
+事实上，$b=d^2 n$ 给出 $b/R^{40}=n/s_d$，且
+$\lfloor Rs_d\rfloor=\lfloor\lfloor R^{41}\rfloor/d^2\rfloor$。
+当 $d^2>R^{41}$ 时，内和为空。
+对 $s>0$ 定义下列阶梯函数。当 $s=s_d$ 时，它在 $(0,\infty)$ 上的积分
+恰为 \eqref{eq:mesh} 中括号内的量，
+\[
+ G_{s,R}(v)=
+ \begin{cases}
+   \psi(\lceil sv\rceil/s),& \lceil sv\rceil\le Rs,\\
+   0,&\lceil sv\rceil>Rs .
+ \end{cases}
+\]
+每个保留的网格单元 $((n-1)/s,n/s]$ 长度为 $1/s$，函数值取自右端点。
+由于 $v\le\lceil sv\rceil/s<v+1/s$，对所有 $s,R>0$ 都有
+$0\le G_{s,R}(v)\le E_0(v)$。固定 $d$ 后，随 $R\to\infty$ 有 $s_d\to\infty$。
+固定 $v>0$，相应的右端点趋于 $v$ 且最终不超过 $R$。
+由控制收敛定理，内层括号中的量趋于 $\int_0^\infty\psi(v)\,dv$。
+该量的绝对值始终不超过 $3$，故第 $d$ 项的绝对值以 $3/d^2$ 为界。
+再对级数使用控制收敛定理，结合 \eqref{eq:mobius} 得
+\begin{equation}\label{eq:density}
+ \lim_{R\to\infty}\frac{D_R}{R^{40}}
+   =\frac1{\zeta(2)}\int_0^\infty F(v^{-3/2})\,dv .
+\end{equation}
+
+\subsection{积分常数的计算}
+
+式 \eqref{eq:F} 各项非负，故可由 Tonelli 定理逐项积分。
+对第 $m$ 项作递减代换 $u=mv^{-3/2}$，即 $v=m^{2/3}u^{-2/3}$，
+雅可比因子为 $(2/3)m^{2/3}u^{-5/3}$。于是
+\begin{align*}
+ \int_0^\infty 2\left(\frac{\sin(\pi m v^{-3/2})}{\pi m}\right)^2\,dv
+   &=\frac{4}{3m^{4/3}}\int_0^\infty
+           \left(\frac{\sin(\pi u)}{\pi}\right)^2u^{-5/3}\,du\\
+   &=\frac{4}{3m^{4/3}}\int_0^\infty
+                  \sinc^2(\pi u)\,u^{1/3}\,du .
+\end{align*}
+对 $m^{-4/3}$ 求和得到 $\zeta(4/3)$。乘上 \eqref{eq:density} 中的因子
+$1/\zeta(2)$，所得正是 \eqref{eq:constant}，故 \eqref{eq:diag} 成立。
+
+\section{一致性与主定理的证明}\label{sec:finish}
+
+\begin{proof}[定理 \ref{th:main} 的证明]
+给定 $\varepsilon>0$。当 $X>1$ 时，若 $\varepsilon>1/8$，
+式 \eqref{eq:main} 的范围为空，若 $\varepsilon=1/8$，则仅有一个 $H$。
+凡满足该范围的 $H$ 都有
+\[
+ R\ge X^{\varepsilon/60},\qquad
+ R^{120}=H^2\le T X^{-2\varepsilon},\qquad
+ R^{40}=H^{2/3}.
+\]
+因而只需给 $X$ 取一个统一的下界，就可保证每个允许的 $H$ 都满足
+$R\ge2$ 与 $T\ge R^{120}$。由 \eqref{eq:small} 和 \eqref{eq:diag}，
+\[
+ \frac{\ET(S)}{R^{40}}=
+   \frac{D_R}{R^{40}}+O\left(\frac{(1+\log R)^2}{R}\right)
+   \longrightarrow\VV .
+\]
+误差界与对角项都只依赖于 $R$，而 $R$ 的统一下界趋于无穷，故此极限一致成立。
+对余项，\eqref{eq:large} 给出
+\begin{align}
+ \frac{\ET(U)}{R^{40}}
+ &\ll\Lambda^7\left(R^{-1/2}+\left(\frac{H^2}{T}\right)^{2/3}\right)
+       \notag\\
+ &\ll\log^7(2X)\bigl(X^{-\varepsilon/120}+X^{-4\varepsilon/3}\bigr)
+   \longrightarrow0 .\label{eq:absorb}
+\end{align}
+
+两个幂次都足以吸收对数。比如取 $v=\log X$，对固定 $c>0$，
+用 $e^{cv}\ge (cv)^8/8!$ 即可。式 \eqref{eq:absorb} 的第一项使用范围下端，
+第二项使用范围上端。
+为控制交叉项，固定 $\delta>0$，令 $\alpha=\min(1,\delta/5)$，
+$D=\VV R^{40}>0$。当 $X$ 充分大时，对所有这样的 $H$ 同时有
+\[
+ |\ET(S)-D|\le\alpha D,\qquad
+ \ET(U)\le\frac{\alpha D}{1+1/\alpha}.
+\]
+特别地 $\ET(S)\le2D$。利用 \eqref{eq:root}、\eqref{eq:split} 和
+\eqref{eq:perturb} 得
+\[
+ |\mathcal W(X,H)-D|
+ \le |\ET(S)-D|+\alpha\ET(S)+(1+1/\alpha)\ET(U)
+ \le4\alpha D<\delta D .
+\]
+这就证明了所述的一致渐近式。
+\end{proof}
+
+\section*{形式化陈述}
+
+本文定理 \ref{th:main} 在 Lean 4.36.0 与 Mathlib 中的对应陈述为
+\lean{Chan.solution}，常数 \eqref{eq:constant} 的正性对应
+\lean{Chan.constant_positive}。形式化陈述对 $1\le n\le\lfloor x\rfloor$
+直接检验每个素因子的平方是否整除 $n$。其中 $\zeta$ 函数的自变量均为实数 $s>1$，
+此时黎曼 $\zeta$ 函数的实部等于相应实狄利克雷级数之和。
+积分采用 $(X,2X]$，与 $[X,2X]$ 仅相差一个零测集。
+形式化论证使用引理 \ref{lem:cov} 后的单组余数上界。
+
+\section*{贡献说明}
+
+研究工作由人类组织和协调。数学论证、Lean 形式化和双语初稿主要由人工智能系统完成
+（primarily by AI systems）。
+
+\begin{thebibliography}{9}
+
+\bibitem{BG}
+P.~T. Bateman and E. Grosswald,
+On a theorem of Erd\H{o}s and Szekeres,
+\emph{Illinois J. Math.} \textbf{2} (1958), 88--98.
+
+\bibitem{ChanI}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals,
+\href{https://arxiv.org/abs/2205.12108v2}{arXiv:2205.12108v2} (2023).
+\href{https://doi.org/10.1215/00192082-10972707}{doi:10.1215/00192082-10972707}.
+
+\bibitem{ChanII}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals II,
+\href{https://arxiv.org/abs/2311.13463v1}{arXiv:2311.13463v1} (2023).
+\href{https://doi.org/10.1307/mmj/20236481}{doi:10.1307/mmj/20236481}.
+
+\bibitem{GMRR}
+O. Gorodetsky, K. Matom\"aki, M. Radziwi\l\l{} and B. Rodgers,
+On the variance of squarefree integers in short intervals and arithmetic
+progressions, \emph{Geom. Funct. Anal.} \textbf{31} (2021), 111--149.
+
+\bibitem{MW}
+Y. Meemark and W. Wongcharoenbhorn,
+Variance of square-full integers in short intervals and arithmetic progressions,
+\href{https://arxiv.org/abs/2504.14511v2}{arXiv:2504.14511v2} (2025).
+
+\bibitem{SA}
+A. Sankaranarayanan and P. Akhilesh,
+On the counting function of square-full numbers,
+\href{https://arxiv.org/abs/2609.02327v2}{arXiv:2609.02327v2} (2026).
+
+\bibitem{Trifonov}
+O. Trifonov,
+Lattice points close to a smooth curve and squarefull numbers in short intervals. II,
+\href{https://arxiv.org/abs/2609.17715v1}{arXiv:2609.17715v1} (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ET}{\mathcal E_T}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle_T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The variance of squarefull numbers in short intervals\\
+\large An elementary proof of Chan's conjecture}
+\author{Research manuscript}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an unconditional proof of Chan's conjecture on the variance
+of the number of squarefull integers in $(x,(\sqrt{x}+H)^2]$,
+uniformly for $X^\varepsilon\le H\le X^{1/4-\varepsilon}$.
+We average over real $x\in[X,2X]$ and subtract $\zeta(3/2)H/\zeta(3)$
+from the count.
+In the parametrization $a^2b^3$ with $b$ squarefree, we expand the
+squarefree condition for large $b$ and subtract the continuous density
+in the base variable. Averaging over fixed shifts on a logarithmic
+scale reduces the problem to a mixed square integral. We express this
+integral as the inner product of two ratio correlations and bound both
+by an elementary covariance calculation and a maximal inequality.
+For small $b$ we estimate the Fourier terms directly with the original
+weight, using a spacing argument that counts repeated rational slopes.
+\end{abstract}
+
+\section{The variance problem}
+
+A positive integer $n$ is squarefull if $p^2\mid n$ for every prime
+$p\mid n$. Let $\mathcal S$ be the set of squarefull positive integers,
+including $1$. For real $x$ put
+\[
+ Q(x)=\#\{n\in\mathcal S:n\le x\},\qquad
+ K=\frac{\zeta(3/2)}{\zeta(3)} .
+\]
+Write $\sinc z=\sin(z)/z$ for $z\ne0$ and $\sinc 0=1$.
+For real $X,H>0$ define
+\begin{align}
+ \VV&=\frac{4\zeta(4/3)}{3\zeta(2)}
+       \int_0^\infty \sinc^2(\pi u)\,u^{1/3}\,du ,\label{eq:constant}\\
+ \mathcal W(X,H)&=\frac1X\int_X^{2X}
+       \bigl(Q(x+2\sqrt{x}\,H+H^2)-Q(x)-KH\bigr)^2\,dx .
+       \label{eq:variance}
+\end{align}
+The integrand in \eqref{eq:constant} is positive near zero and bounded
+by $\min(u^{1/3},\pi^{-2}u^{-5/3})$ for $u>0$. Thus $0<\VV<\infty$.
+All integrals use Lebesgue measure unless another measure is specified.
+
+\begin{theorem}\label{th:main}
+For each fixed $\varepsilon>0$, as $X\to\infty$,
+\begin{equation}\label{eq:main}
+ \mathcal W(X,H)\sim\VV H^{2/3}
+ \qquad\bigl(X^\varepsilon\le H\le X^{1/4-\varepsilon}\bigr)
+\end{equation}
+uniformly for real $H$. Explicitly, given $\delta>0$, there exists
+$X_0(\varepsilon,\delta)$ such that for every real $X\ge X_0$ and every
+$H$ in this range,
+\[
+ \left|\frac{\mathcal W(X,H)}{\VV H^{2/3}}-1\right|<\delta .
+\]
+\end{theorem}
+
+This is Conjecture~1 of Chan~\cite[p.~2]{ChanI}. The interval has constant
+length $H$ in the square root coordinate. The two terms in the
+classical counting formula of Bateman and Grosswald~\cite{BG} are
+$K\sqrt{x}$ and $C x^{1/3}$, where $C=\zeta(2/3)/\zeta(2)$.
+For $t=\sqrt{x}\asymp T=\sqrt X$ and $0<H\le T$, the first term
+increases by $KH$. The change in the second has magnitude
+$|C|((t+H)^{2/3}-t^{2/3})\asymp H/T^{1/3}$. As Chan observed,
+this reaches the scale $H^{1/3}$ of the root mean square at $H=X^{1/4}$.
+In our proof this scale appears in bounds for the continuous density
+and the tail of the centering sum. All zeta values used in the proof have
+absolutely convergent Dirichlet series.
+
+\subsection*{Earlier results}
+
+Motivated by work on the squarefree variance, in particular
+\cite{GMRR}, Chan proved in \cite[Theorem~1]{ChanI} that
+$\mathcal W(X,H)\ll_\eta H^{16/11+\eta}$ for
+$X^{3\eta}\le H\le X^{1/2-\eta}$. Theorem~2 of that paper gives
+the asymptotic under the Lindel\"of hypothesis for
+$X^\eta\le H\le X^{3/14-\eta}$. In the sequel
+\cite[Theorem~2]{ChanII}, for $0<\eta<0.01$, Chan obtained
+unconditionally
+\[
+ \mathcal W(X,H)=\VV H^{2/3}+O_\eta(H^{2/3-\eta/16})
+ \qquad (X^\eta\le H\le X^{189/1046-2\eta}).
+\]
+Theorem~3 of \cite{ChanII} proves the full conjecture under either
+the Riemann hypothesis or the Lindel\"of hypothesis.
+
+In the representation $a^2b^3$ with $b$ squarefree, Chan had already
+treated the small bases $b\le H^{2/3+\eta}$ over the wider range
+$X^\eta\le H\le X^{3/10-3\eta}$, $0<\eta<0.01$
+\cite[Proposition~1]{ChanII}. He centered this part by
+$H\sum_{b\le H^{2/3+\eta}}\mu^2(b)b^{-3/2}$ and obtained the
+same type of diagonal sum as below. Proposition~2 there evaluates
+that diagonal. We give the small-base argument at the fixed cutoff
+$H^{41/60}$ to match our estimate for all larger bases. The latter
+estimate is the main issue in extending the unconditional range.
+
+Meemark and Wongcharoenbhorn~\cite[Theorem~1.1]{MW} consider intervals
+$(x,x+h]$ of fixed length in the original variable and subtract the
+increments of both terms $K\sqrt{x}+Cx^{1/3}$. They show that the family
+of bounds $O_\eta(X^{1/5+5\eta})$ for the resulting normalized second
+moment, $X^\eta\le h\le X^{1-\eta}$ and $0<\eta<1/1000$, is equivalent
+to the $1/10$-quasi-Riemann hypothesis, which places every nontrivial
+zeta zero in the strip $2/5\le\Re s\le3/5$. Their Theorem~1.2 concerns
+arithmetic progressions. Trifonov~\cite[Theorem~1]{Trifonov} gives a pointwise
+asymptotic $Q(x+x^{1/2+\theta})-Q(x)\sim(K/2)x^\theta$ with
+$\theta=8/65+\eta<1/2$ for $\eta>0$. Sankaranarayanan and
+Akhilesh~\cite{SA} study the error in $Q(x)$ under the Riemann
+hypothesis and simplicity of the nontrivial zeros.
+
+\subsection*{The argument}
+
+For a squarefree base $b$, subtracting its share $H/b^{3/2}$ of the mean
+leaves an integer count minus an interval length. For large $b$ we
+also subtract length in the base variable after expanding $\mu^2(b)$.
+The resulting product of two differences between counting measure and
+length has a useful symmetry. On taking logarithms and squaring, the
+two copies of each variable can be paired together. Each pair then
+measures how often a ratio lies in a short interval. A periodic
+calculation controls such ratios even when the endpoints of an
+integer sum move. For small $b$, the oscillation has a different use.
+Equal Fourier frequencies identify the main term, and the arithmetic
+of a nonzero determinant bounds nearly equal frequencies.
+
+\section{Exact reduction to sums over the base}\label{sec:reduction}
+
+All unqualified integer indices below are positive, except for indices
+of dyadic levels and empty prefixes, which may be zero. All logarithms
+are natural. Implied constants are absolute unless indicated otherwise.
+Write
+\[
+ p(u)=u^{3/2}\quad(u>0),\qquad f(y)=\lfloor y\rfloor-y,\qquad
+ F(y)=\{y\}(1-\{y\}),
+\]
+where $\{y\}=y-\lfloor y\rfloor$. Denote by $\mu$ the M\"obius function,
+equal to $(-1)^k$ on products of $k$ distinct primes and zero on
+integers divisible by a prime square. In particular $\mu(1)=1$.
+
+\subsection{Counting and centering}
+
+Every positive integer has a unique representation $c^2 b$ with
+$b$ squarefree, by taking for $b$ the primes occurring to odd exponent.
+It is squarefull precisely when each such prime also divides $c$,
+that is, when $b\mid c$. Writing $c=ab$ gives the unique representation
+$a^2b^3$ with $b$ squarefree. The two factors $a$ and $b$ may have
+common primes. If $t\ge0$, $N\ge1$ is an integer and $t\le p(N)$,
+then $a^2b^3\le t^2$ is equivalent to $a\le t/p(b)$ and forces
+$b\le N$. Hence
+\begin{equation}\label{eq:count}
+ Q(t^2)=\sum_{b\le N}\mu^2(b)\left\lfloor\frac{t}{p(b)}\right\rfloor .
+\end{equation}
+This includes the upper endpoint even when $t/p(b)$ is an integer.
+
+Summing $(c^2 b)^{-3/2}$ using the first representation gives
+$\zeta(3/2)=\zeta(3)\sum_b\mu^2(b)/p(b)$ by positivity. In particular,
+\begin{equation}\label{eq:Ktail}
+ 0\le K-\sum_{b\le N}\frac{\mu^2(b)}{p(b)}
+       \le \frac{6}{\sqrt{N+1}} .
+\end{equation}
+Indeed, $n^{-3/2}\le 6(n^{-1/2}-(n+1)^{-1/2})$ for $n\ge1$,
+by rationalizing the difference and using $n+1\le2n$.
+We also use
+\begin{equation}\label{eq:mobius}
+ \mu^2(b)=\sum_{d^2\mid b}\mu(d),\qquad
+ \sum_{d\ge1}\frac{\mu(d)}{d^2}=\frac1{\zeta(2)} .
+\end{equation}
+The first identity follows by expanding the product of $1-1$ over
+primes whose squares divide $b$, with empty product one. For the
+second, multiply the series by $\zeta(2)$ and group by the product of
+the indices. The coefficient $\sum_{d\mid n}\mu(d)$ vanishes for $n>1$
+by the same calculation, and the double series converges absolutely.
+
+\subsection{The exact weight and the last base}
+
+Put $T=\sqrt X$ and $t=\sqrt x$. For bounded measurable real functions
+on the sample interval define
+\begin{equation}\label{eq:avg}
+ \avg{g}=\frac1{T^2}\int_T^{\sqrt2 T}2t\,g(t)\,dt,\qquad
+ \ET(g)=\avg{g^2}.
+\end{equation}
+The density integrates to one. Substituting $x=t^2$ in \eqref{eq:variance} gives
+\begin{equation}\label{eq:root}
+ \mathcal W(X,H)=\ET\bigl(t\mapsto Q((t+H)^2)-Q(t^2)-KH\bigr).
+\end{equation}
+The counting functions on this interval are bounded measurable step
+functions. The finite sums used below are Borel measurable, as are
+parameter integrals of bounded jointly Borel functions over finite
+intervals. For positive weights $w_i$ and for $\delta>0$ we use
+\begin{align}
+ \ET\Bigl(\sum_i g_i\Bigr)
+    &\le\Bigl(\sum_i w_i\Bigr)\sum_i\frac{\ET(g_i)}{w_i},
+       \label{eq:sum}\\
+ |\ET(g+u)-\ET(g)|
+    &\le\delta\ET(g)+(1+\delta^{-1})\ET(u).
+       \label{eq:perturb}
+\end{align}
+Both follow pointwise before averaging, from Cauchy--Schwarz and
+$2|gu|\le\delta g^2+\delta^{-1}u^2$, respectively.
+
+Throughout the estimates for the theorem set
+\begin{equation}\label{eq:params}
+ R=H^{1/60},\qquad H=R^{60},\qquad
+ Y=R^{41},\qquad M=\lfloor R^{46}\rfloor,\qquad
+ \Lambda=1+\log(2+32T).
+\end{equation}
+We first work under $R\ge2$ and $T\ge R^{120}$, so $16H\le T$.
+These inequalities hold eventually throughout \eqref{eq:main}.
+For a real base $b>0$ and a real cutoff $Z>0$ put
+\begin{align*}
+ \Delta_b(t)&=f\left(\frac{t+H}{p(b)}\right)
+                   -f\left(\frac{t}{p(b)}\right),\\
+ P_Z(t)&=\sum_{b\le Z}\mu^2(b)\Delta_b(t),\qquad
+ S(t)=P_Y(t),\qquad U_Z(t)=P_{2Z}(t)-P_Z(t).
+\end{align*}
+Thus integer sums at $Z$ stop at $\lfloor Z\rfloor$. Let
+\begin{equation}\label{eq:cut}
+ B_i=R^{41}2^i,\quad
+ J=\min\{j\in\mathbb Z_{\ge0}:p(B_j)\ge12T\},\quad
+ B=B_J,\qquad N=\lfloor B\rfloor .
+\end{equation}
+The minimum exists since $B_j\to\infty$. For $i<J$ we have
+$p(B_i)<12T$. If $J>0$, then
+$2^{J-1}\le B_{J-1}\le p(B_{J-1})<12T$, so $J\le3\Lambda$
+using $\log 2\ge1/2$. This also holds for $J=0$.
+As $B\ge2$, we have $N\ge B/2$ and $p(2)\le4$, whence
+\[
+ p(N)\ge p(B)/4\ge3T\ge t+H
+       \qquad(T\le t\le\sqrt2 T).
+\]
+We may use the same $N$ at both endpoints in \eqref{eq:count}.
+Splitting each floor as its argument plus $f$, and telescoping the
+adjacent intervals $(B_i,2B_i]$, gives the exact identity
+\begin{align}
+ Q((t+H)^2)-Q(t^2)-KH&=S(t)+U(t),\label{eq:split}\\
+ U(t)&=\sum_{0\le i<J} U_{B_i}(t)+\beta_N,\qquad
+ \beta_N=H\left(\sum_{b\le N}\frac{\mu^2(b)}{p(b)}-K\right).
+ \label{eq:remainder}
+\end{align}
+In particular $\beta_N\le0$ and
+$|\beta_N|\le6H/T^{1/3}$ by \eqref{eq:Ktail}, since
+$\sqrt{N+1}\ge T^{1/3}$.
+
+We shall prove
+\begin{align}
+ \ET(U)&\ll \Lambda^7
+       \left(\frac{H}{R^{41/2}}+\frac{H^2}{T^{2/3}}\right),
+       \label{eq:large}\\
+ \ET(S)&=D_R+O\bigl(R^{39}(1+\log R)^2\bigr),\qquad
+ D_R=\sum_{b\le Y}\mu^2(b)F\left(\frac H{p(b)}\right),
+       \label{eq:small}\\
+ \frac{D_R}{R^{40}}&\longrightarrow\VV\qquad(R\to\infty).
+       \label{eq:diag}
+\end{align}
+The choice of scales in \eqref{eq:params} reflects the transition
+at $b=R^{40}$, where $H/p(b)=1$. Taking $Y$ a factor $R$ beyond
+this point brings the first term $H/\sqrt Y$ in \eqref{eq:large}
+down to $R^{40-1/2}$. The Fourier cutoff $M$ must make $Y^2/M$
+small while keeping nearby frequencies sparse. With this choice the
+two costs in Sections~\ref{sec:fourier} and~\ref{sec:spacing} are
+$O(R^{36})$ and $O(R^{39}(1+\log R)^2)$, respectively.
+
+\section{Subtracting continuous density on a band}\label{sec:band}
+
+For $0<a\le b$ define a finite signed measure by its action on a
+bounded Borel function $g$,
+\begin{equation}\label{eq:D}
+ D_{a,b}(g)=\sum_{\lfloor a\rfloor<n\le\lfloor b\rfloor}g(n)
+                  -\int_a^b g(u)\,du .
+\end{equation}
+We write $D_{a,b}^u$ when the variable acted upon needs to be specified.
+For $Z\ge1$, expand the first identity in \eqref{eq:mobius} on the band
+$Z<b\le2Z$. For each $d$ with $d^2\le\lfloor2Z\rfloor$ put
+$W_d=d^2$ and $L_d=Z/d^2$. Thus $1/2\le L_d\le Z$ and $W_dL_d=Z$.
+Define
+\begin{equation}\label{eq:box}
+ \mathcal A_{L,W}(t)=D_{L,2L}^u\Delta_{Wu}(t),\qquad
+ C_{L,W}(t)=\int_L^{2L}\Delta_{Wu}(t)\,du .
+\end{equation}
+The substitution $b=d^2n$ gives
+\begin{equation}\label{eq:band-split}
+ U_Z(t)=\sum_{d^2\le\lfloor2Z\rfloor}
+          \mu(d)\bigl(\mathcal A_{L_d,W_d}(t)+C_{L_d,W_d}(t)\bigr).
+\end{equation}
+Indeed $Z<d^2n\le2Z$ is equivalent to $L_d<n\le 2L_d$.
+For $z\ge0$, both $\lfloor z/d^2\rfloor$ and
+$\lfloor\lfloor z\rfloor/d^2\rfloor$ count the positive multiples of
+$d^2$ up to $z$. This proves the identity at both boundaries, including
+the case $L_d=1/2$.
+
+The continuous term in \eqref{eq:box} is small because a dilation
+changes the integral of a bounded function by little. More precisely,
+for $r>0$, $0<a\le b$ and measurable $|g|\le1$, substitution gives,
+with oriented integrals,
+\begin{align}
+ \int_a^b\bigl(g(ru)-g(u)\bigr)\,du
+ &=\int_b^{rb}g(v)\,dv-\int_a^{ra}g(v)\,dv
+        -(r-1)\int_a^b g(ru)\,du ,\notag\\
+ \left|\int_a^b\bigl(g(ru)-g(u)\bigr)\,du\right|
+ &\le 2b|r-1| .\label{eq:dilation}
+\end{align}
+The three bounds are $b|r-1|$, $a|r-1|$ and $(b-a)|r-1|$.
+For $t\ge T>0$ take
+\[
+ r=\left(\frac{t}{t+H}\right)^{2/3},\quad
+ g(u)=f\left(\frac{t}{p(Wu)}\right),\quad h=\frac HT .
+\]
+Then $g(ru)-g(u)=\Delta_{Wu}(t)$ and
+$0\le1-r\le1-t/(t+H)\le h$. In particular
+\begin{equation}\label{eq:fill}
+ |C_{L,W}(t)|\le4hL .
+\end{equation}
+
+For the remaining term, subtracting the continuous density allows
+the length $L$ to enter the mean square to the first power.
+\begin{proposition}\label{prop:block}
+Suppose $T\ge1$, $0<H\le T/16$, $L\ge1/2$, $W\ge1$ and
+$p(WL)\le16T$. With $A=T/p(WL)$, we have
+\begin{equation}\label{eq:block}
+ \ET(\mathcal A_{L,W})\ll hAL\bigl(1+\log(2+T+L)\bigr)^3 .
+\end{equation}
+\end{proposition}
+
+The number $A$ is the natural length scale of the counting variable
+$a$ in $a^2b^3$. A bound proportional to $AL$ will follow by pairing
+the two copies of $a$ and the two copies of the base variable separately.
+We first establish the estimates for a single pair.
+
+\section{Periodic increments and moving endpoints}\label{sec:max}
+
+Two changes of variables below produce windows whose lengths depend
+on their starting points. We use one averaging inequality for both.
+
+\begin{lemma}\label{lem:bridge}
+For a bounded Borel function $G$ on $\RR$, set
+$J_G(x,s)=G(x+s)-G(x)$. If $d>0$ and $0\le y-x\le d$, then
+\begin{equation}\label{eq:bridge}
+ d\,|G(y)-G(x)|^2
+ \le 2\int_0^{2d}\bigl(|J_G(x,s)|^2+|J_G(y,s)|^2\bigr)\,ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Insert $G(y+v)$ between the two values, use
+$(a-b)^2\le2a^2+2b^2$, and integrate for $0<v\le d$.
+Relative to $x$ the shifts are $y-x+v$, and relative to $y$ they
+are $v$. Both intervals of shifts lie in $(0,2d]$.
+\end{proof}
+
+\subsection{Periodic covariance}
+
+For $n\ge1$ an integer and $s\ge0$ put
+\[
+ j_n(x,s)=f(n(x+s))-f(nx).
+\]
+Its mean in $x$ over a period of length one is zero. The identity
+$f(z+w)-f(z)=\ind_{\{\{z\}\ge1-\{w\}\}}-\{w\}$, valid also for
+$\{w\}=0$, gives
+\begin{equation}\label{eq:one-jump}
+ \int_0^1 j_n(x,s)^2\,dx=F(ns),\qquad
+ \int_0^1 |j_n(x,s)|\,dx=2F(ns)\le2ns .
+\end{equation}
+Here $\{nx\}$ is uniform on $[0,1)$ by splitting $[0,1)$ into
+$n$ intervals of length $1/n$.
+
+\begin{lemma}\label{lem:cov}
+For positive integers $n,m$, let $g=\gcd(n,m)$ and $P=nm/g$.
+For all $s\ge0$,
+\begin{equation}\label{eq:cov}
+ \int_0^1 j_n(x,s)j_m(x,s)\,dx
+    =\frac{g^2}{nm}F(Ps)\le gs .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any integer $k\ge1$,
+\begin{equation}\label{eq:grid-saw}
+ \sum_{j=0}^{k-1} f(z+j/k)=f(kz)-\frac{k-1}{2}.
+\end{equation}
+To see this, reduce $z$ modulo one. Exactly $\lfloor k\{z\}\rfloor$
+of the $k$ translates of $\{z\}$ reach or exceed $1$. Subtracting the
+sum of the translates proves the formula, including equality cases.
+
+Write $n=gk$, $m=g\ell$ with $(k,\ell)=1$, so $P=gk\ell$.
+Average the integrand over the translations $x\mapsto x+j/P$ for
+$0\le j<P$. Periodicity leaves the integral unchanged. The two
+arguments of $f$ in $j_n$ gain $j/\ell$ and those in $j_m$ gain
+$j/k$. The pairs of residues modulo $\ell$ and $k$ occur exactly
+$g$ times each. Indeed, equality of both residues is equivalent to
+equality modulo $k\ell$ by coprimality, which proves the required
+form of the Chinese remainder theorem by counting.
+Thus the average of the product factors. By \eqref{eq:grid-saw} the
+two averages are $j_P(x,s)/\ell$ and $j_P(x,s)/k$. Integrating by
+\eqref{eq:one-jump} gives the equality, and $F(Ps)\le Ps$ gives
+the inequality.
+\end{proof}
+
+For the application, a single residue grid gives the sufficient
+upper bound $2gs$ for the integral in \eqref{eq:cov}. By B\'ezout's
+identity choose integers $u,v$ with $u\ell+vk=1$.
+Translation by $c=u/n$ fixes $j_n$, whereas $mc\equiv 1/k\pmod1$.
+Averaging over the $k$ translates by $jc$ replaces $j_m$ by $j_P/k$,
+of absolute value at most $1/k$. Integrate against $|j_n|$ and
+apply \eqref{eq:one-jump}. This version uses only the bound one
+for the oscillation of the sum in \eqref{eq:grid-saw}.
+
+\subsection{A maximal inequality for dilations}
+
+Fix the interval $I=(1/1024,1024]$. For a finite set $E$ of positive
+integers put
+\[
+ S_E(x)=\sum_{n\in E}f(nx),\qquad
+ \Gamma(E)=\sum_{n,m\in E}\gcd(n,m).
+\]
+Expanding the square and using the bound $2gs$ just proved gives
+\[
+ \int_0^1 |J_{S_E}(x,s)|^2\,dx\le 2s\,\Gamma(E)\qquad(s\ge0).
+\]
+If $1\le q\le2$ and $c=1$ or $q$, the substitution $y=cx$ and
+periodicity bound the integral of $|J_{S_E}(cx,s)|^2$ over $I$ by
+$4096s\,\Gamma(E)$, since $cI\subset(0,2048]$ and $1/c\le1$.
+For $q>1$ use Lemma~\ref{lem:bridge} with $y=qx$ and
+$d=1024(q-1)$. Integrate in $x$ and interchange the nonnegative
+integrals. The integral of $s$ from $0$ to $2d$ is $2d^2$.
+After division by $d$ we get
+\begin{equation}\label{eq:fixed}
+ \int_I |S_E(qx)-S_E(x)|^2\,dx\ll (q-1)\Gamma(E).
+\end{equation}
+For $q=1$ the left side vanishes.
+
+\begin{lemma}\label{lem:max}
+For an integer $N\ge1$ and $1\le q\le2$ put
+\[
+ M_N(q,x)=\max_{0\le j\le N}
+       \left|\sum_{1\le n\le j}\bigl(f(qxn)-f(xn)\bigr)\right| .
+\]
+Then
+\begin{equation}\label{eq:max}
+ \int_I M_N(q,x)^2\,dx
+ \ll (q-1)N^2\bigl(1+\log(2+N)\bigr)^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P=2^k$ be the least power of two at least $N$, so $P<2N$.
+At level $r=0,\ldots,k$ let $\mathcal D_r$ be the partition of
+$\{1,\ldots,P\}$ into blocks $(j2^r,(j+1)2^r]$ of integers.
+Write a prefix length in binary and
+take its summands in decreasing order. Each new starting point is a
+multiple of the next block size, so every prefix is the disjoint union
+of at most one such block per level. Cauchy--Schwarz therefore bounds
+$M_N(q,x)^2$ by
+\[
+ (k+1)\sum_{r=0}^k\ \sum_{E\in\mathcal D_r}
+             |S_E(qx)-S_E(x)|^2 .
+\]
+This bound is simultaneous for all prefixes. For a fixed level the
+blocks are disjoint, hence the sum of their $\Gamma(E)$ is at most
+$\Gamma(\{1,\ldots,P\})$. The gcd itself is a common divisor, so
+\[
+ \sum_{n,m\le P}\gcd(n,m)
+ \le\sum_{d\le P}d\left\lfloor\frac Pd\right\rfloor^2
+ \le P^2\sum_{d\le P}\frac1d\le P^2(1+\log P).
+\]
+By \eqref{eq:fixed}, the integral of the maximum squared is therefore
+$O((q-1)(k+1)^2 P^2(1+\log P))$. As $k=\log P/\log 2$ and $P<2N$,
+this proves \eqref{eq:max}.
+\end{proof}
+
+\section{A correlation of ratios}\label{sec:ratio}
+
+Consider the same measure \eqref{eq:D} in two variables. For $x>0$
+and $q\ge1$ write
+\begin{equation}\label{eq:ratio}
+ \rho_{a,b}(q,x)
+    =D_{a,b}^u D_{a,b}^v\,\ind_{(xu,qxu]}(v).
+\end{equation}
+The half-open window in \eqref{eq:ratio} fixes how to count atoms
+at its endpoints.
+
+\begin{proposition}\label{prop:ratio}
+Suppose $0<a\le b\le256a$, $b\ge1/2$ and $1\le q\le2$.
+For $x>0$ outside $I=(1/1024,1024]$ the function
+$\rho_{a,b}(q,x)$ vanishes, and
+\begin{equation}\label{eq:ratio-bound}
+ \int_I |\rho_{a,b}(q,x)|^2\,dx
+ \ll(q-1)b^2\bigl(1+\log(2+b)\bigr)^3 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If the indicator is nonzero for $u,v\in(a,b]$, then
+$x<v/u\le qx$ and $1/256\le v/u\le256$. This proves the support
+assertion. To compute the inner integral let
+$C(y)=\max(a,\min(y,b))$. The intersection of $(a,b]$ with
+$(xu,qxu]$ is $(C(xu),C(qxu)]$, with equal endpoints giving the
+empty set. Thus for each $u\in(a,b]$ the inner value is
+\begin{align*}
+ v_x(u)&=\lfloor C(qxu)\rfloor-\lfloor C(xu)\rfloor
+                        -C(qxu)+C(xu)\\
+       &=f(C(qxu))-f(C(xu)).
+\end{align*}
+By \eqref{eq:dilation} applied to $g(u)=f(C(xu))$, the continuous
+part of the outer measure has absolute value at most $2b(q-1)$.
+Its squared integral on $I$ is $O((q-1)b^2)$ because $q-1\le1$.
+
+For $a<n\le b$ replace $v_x(n)$ by
+\[
+ v_x^*(n)=\ind_{(a,b]}(xn)\bigl(f(qxn)-f(xn)\bigr).
+\]
+If the two differ, then $xn\le c<qxn$ for at least one of
+$c=a,b$. Indeed, for $xn\le a$ both values vanish if $qxn\le a$.
+For $a<xn\le b$ they agree if $qxn\le b$, and for $xn>b$ both vanish.
+Each difference is bounded by $2$ since $-1<f\le0$.
+On $I$ the condition for a given $c$ implies
+\[
+ c/n-1024(q-1)<x\le c/n ,
+\]
+since $0\le c/n-x<(q-1)x$. This covers the possibility $xn=c$.
+For each $n$ the union of the two exceptional intervals has length at
+most $2048(q-1)$. There are at most $b$ indices. By Cauchy--Schwarz,
+\[
+ \int_I\left|\sum_{a<n\le b}(v_x(n)-v_x^*(n))\right|^2dx
+ \le b\sum_{a<n\le b}\int_I|v_x(n)-v_x^*(n)|^2dx
+ \ll (q-1)b^2 .
+\]
+For fixed $x$ the remaining indices are the integers in
+$(a,b]\cap(a/x,b/x]$. Their sum is a difference of two prefixes
+of lengths at most $\lfloor b\rfloor$, hence is bounded in absolute
+value by $2M_{\lfloor b\rfloor}(q,x)$ if $\lfloor b\rfloor\ge1$,
+and is zero otherwise. Apply Lemma~\ref{lem:max} and add the three
+bounds using $(r+s+t)^2\le3(r^2+s^2+t^2)$.
+\end{proof}
+
+\section{The logarithmic window and the mixed square}\label{sec:block}
+
+\subsection{A window of variable length}
+
+Let $T>0$, $0<H\le T$ and $h=H/T$. Suppose that a bounded Borel
+function $G$ satisfies
+\[
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz\le M_0
+                \qquad(0<s\le2h).
+\]
+Then
+\begin{equation}\label{eq:log-bridge}
+ \ET\bigl(t\mapsto G(\log(t+H))-G(\log t)\bigr)\le96M_0 .
+\end{equation}
+Indeed, $0<\log(t+H)-\log t\le H/t\le h$. Apply
+\eqref{eq:bridge} with $d=h$ and these two logarithmic endpoints.
+For $c=0,H$, the substitution $z=\log(t+c)$ has
+$dt=(t+c)\,dz$ and on the sample interval
+\[
+ \frac{2t}{T^2}\,dt=\frac{2t(t+c)}{T^2}\,dz\le12\,dz .
+\]
+Interchange the nonnegative integrals, extend the $z$ interval to
+$\RR$ and sum over $c$. The bound is
+$(2/h)\cdot 2\cdot 12\cdot(2h)M_0$, as claimed.
+
+\subsection{An identity for two signed measures}
+
+Use a symbol $\gamma$ for the image of $D_{a,b}$ under
+$\lambda(u)=k\log u+c$ with $k>0$ and $c\in\RR$. For real bounded
+Borel functions define
+\[
+ P_\gamma^\pm g(z)=D_{a,b}^u\,g(z\pm\lambda(u)).
+\]
+These operators preserve boundedness and measurability. They commute
+with translations and with one another for every choice of signs,
+by Fubini for finite measures. To justify also the integrals over the
+whole line, dominate $D_{a,b}$ by the sum of counting measure and
+length on $(a,b]$, of mass $m_{a,b}=\lfloor b\rfloor-\lfloor a\rfloor+b-a$.
+For $g\in L^1(\RR)$ bounded, each translate has integral of the
+absolute value $\|g\|_1$. Consequently
+\[
+ \|P_\gamma^\pm g\|_1\le m_{a,b}\|g\|_1,\qquad
+ \int_{\RR}(P_\gamma^-g)(z)v(z)\,dz
+   =\int_{\RR} g(z)(P_\gamma^+v)(z)\,dz
+\]
+for bounded Borel $v$. For the equality, the absolute integral before
+interchanging is bounded by $m_{a,b}\|g\|_1\|v\|_\infty$, and a
+translation by $\lambda(u)$ gives the stated adjoint. In particular
+any finite composition applied to bounded integrable $g$ also lies
+in $L^2$, by bounding one factor in its square.
+
+Put $\Theta(z)=\ind_{[0,\infty)}(z)$ and
+$\chi_s(z)=\Theta(z+s)-\Theta(z)=\ind_{[-s,0)}(z)$ for $s\ge0$. Given two such
+measures $\alpha,\beta$, define
+\[
+ G=P_\beta^-P_\alpha^-\Theta,\qquad
+ K_{\gamma,s}=P_\gamma^+P_\gamma^-\chi_s .
+\]
+The function $G$ is bounded and measurable. Subtracting its two
+translates replaces $\Theta$ by the integrable function $\chi_s$ before
+applying any adjoint. With $(u,v)=\int_{\RR}u(z)v(z)\,dz$, we get
+\begin{align}
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz
+   &= (P_\beta^-P_\alpha^-\chi_s,P_\alpha^-P_\beta^-\chi_s)\notag\\
+   &= (P_\alpha^-\chi_s,P_\alpha^-P_\beta^+P_\beta^-\chi_s)\notag\\
+   &= (K_{\alpha,s},K_{\beta,s})
+    \le\|K_{\alpha,s}\|_2\|K_{\beta,s}\|_2 .\label{eq:mixed}
+\end{align}
+This is the pairing of like variables in the mixed square. The support
+convention for $\chi_s$ gives the exact formula
+\begin{align}
+ K_{\gamma,s}(z)
+  &=D_{a,b}^uD_{a,b}^v\,\ind_{(z+\lambda(u),\,z+s+\lambda(u)]}
+                                         (\lambda(v)),\notag\\
+ K_{\gamma,s}(k\log x)&=\rho_{a,b}(e^{s/k},x)\qquad(x>0).
+                                              \label{eq:log-ratio}
+\end{align}
+Indeed $-s\le z+\lambda(u)-\lambda(v)<0$ gives the first line.
+The translation $c$ cancels, and exponentiation gives the second.
+
+\subsection{Recovering the original count}
+
+\begin{proof}[Proof of Proposition~\ref{prop:block}]
+Use the two measures specified by
+\[
+ \begin{array}{c|c|c}
+   \gamma & (a,b] & \lambda(u)\\ \hline
+   \alpha & (A/16,16A] & \log u\\
+   \beta & (L,2L] & \tfrac32\log u+\tfrac32\log W
+ \end{array}
+ \qquad A=\frac{T}{p(WL)} .
+\]
+For $T\le t\le\sqrt2 T$ and $L<u\le2L$ we have
+$p(WL)\le p(Wu)\le4p(WL)$ and $t+H\le3T$. Hence
+\[
+ \frac A{16}\le\frac A4\le \frac{t}{p(Wu)}
+      <\frac{t+H}{p(Wu)}\le 3A\le 16A .
+\]
+The change of the step function between $\log t$ and $\log(t+H)$
+selects exactly $t<vp(Wu)\le t+H$. For each such $u$ its integral
+against $D_{A/16,16A}^v$ is the floor difference minus $H/p(Wu)$,
+namely $\Delta_{Wu}(t)$. The inequalities above include the entire
+interval in the counting variable. Applying $D_{L,2L}^u$ therefore yields
+\begin{equation}\label{eq:recover}
+ G(\log(t+H))-G(\log t)=\mathcal A_{L,W}(t).
+\end{equation}
+
+We have $1/16\le A\le4T$, since $1/4\le p(WL)\le16T$.
+Thus the two intervals have endpoint ratios $256$ and $2$, and
+upper endpoints $16A,2L$ both at least $1$. For $0<s\le2h$ and
+$1\le k\le2$, $s/k\le1/8$. The inequality $e^{-v}\ge1-v$ gives
+\[
+ 1\le q=e^{s/k}\le (1-s/k)^{-1}\le2,\qquad q-1\le 4h .
+\]
+By \eqref{eq:log-ratio} and the support assertion in
+Proposition~\ref{prop:ratio}, we can substitute $z=k\log x$ and
+apply \eqref{eq:ratio-bound}. For either measure,
+\begin{equation}\label{eq:one-axis}
+ \|K_{\gamma,s}\|_2^2
+  =\int_I |\rho_{a,b}(q,x)|^2\frac{k\,dx}{x}
+  \ll h b^2\bigl(1+\log(2+b)\bigr)^3 ,
+\end{equation}
+since $k/x\le2048$ on $I$. Substitute $b=16A$ and $b=2L$ into
+\eqref{eq:one-axis}. As $16A\le64T$, both logarithmic factors
+before cubing are $O(1+\log(2+T+L))$. Substituting the square roots
+of the two bounds in \eqref{eq:mixed} gives, uniformly for $0<s\le2h$,
+\[
+ \int_{\RR}|G(z+s)-G(z)|^2\,dz
+   \ll hAL\bigl(1+\log(2+T+L)\bigr)^3 .
+\]
+Equations \eqref{eq:log-bridge} and \eqref{eq:recover} prove
+\eqref{eq:block}.
+\end{proof}
+
+\section{Summing the large bases}\label{sec:fold}
+
+\begin{proposition}\label{prop:band}
+If $T\ge1$, $0<H\le T/16$, $Z\ge1$ and $p(Z)\le16T$, then
+\begin{equation}\label{eq:band}
+ \ET(U_Z)\ll\Lambda^5
+              \left(\frac{H}{\sqrt Z}+\left(\frac{HZ}{T}\right)^2\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:band-split} with $L_d=Z/d^2$ and $W_d=d^2$.
+Throughout the sum, $L_d\le Z\le p(Z)\le16T$ and
+$1+\log(2+T+L_d)\le\Lambda$. The factor in \eqref{eq:block} becomes
+\[
+ \frac{H}{T}\frac{T}{p(W_dL_d)}L_d
+       =\frac{H}{\sqrt Z\,d^2}.
+\]
+In the next two displays $d$ ranges over $d^2\le\lfloor2Z\rfloor$.
+We have $\sum_d 1/d\le1+\log(2Z)\le\Lambda$. In \eqref{eq:sum}
+choose $w_d=1/d$. Proposition~\ref{prop:block} and $|\mu(d)|\le1$
+give
+\begin{align*}
+ \ET\Bigl(\sum_d\mu(d) \mathcal A_{L_d,W_d}\Bigr)
+  &\le\left(\sum_d\frac1d\right)\sum_d d\,\ET(\mathcal A_{L_d,W_d})\\
+  &\ll \frac H{\sqrt Z}\Lambda^3\left(\sum_d\frac1d\right)^2
+   \le \frac H{\sqrt Z}\Lambda^5 .
+\end{align*}
+For the continuous part, \eqref{eq:fill} gives pointwise
+\[
+ \left|\sum_d\mu(d) C_{L_d,W_d}(t)\right|
+   \le\frac{4HZ}{T}\sum_d\frac1{d^2}
+   \le\frac{4HZ}{T}\Lambda .
+\]
+Square this bound and use $(u+v)^2\le2u^2+2v^2$ in
+\eqref{eq:band-split}.
+\end{proof}
+
+Now return to the minimal cutoff \eqref{eq:cut}. For every $i<J$
+the relevant left endpoint $Z=B_i$ satisfies
+\[
+ R^{41}\le Z,\qquad p(Z)<12T\le16T,\qquad Z\le16T^{2/3}.
+\]
+Proposition~\ref{prop:band} thus gives \eqref{eq:band} at each
+such $Z$, with the common upper bound up to an absolute factor
+\[
+ \Lambda^5\left(\frac H{R^{41/2}}+\frac{H^2}{T^{2/3}}\right).
+\]
+With equal weights in \eqref{eq:sum}, the energy of the sum of the
+$J$ bands is at most $J^2$ times this bound, including the case of
+an empty sum. Since $J\le3\Lambda$ and
+$\ET(\beta_N)=\beta_N^2\le36H^2/T^{2/3}$, \eqref{eq:remainder}
+gives \eqref{eq:large}. Equivalently, as $\Lambda\asymp\log(2T)$,
+\[
+ \ET(U)\ll\log^7(2T)
+      \left(\frac H{R^{41/2}}+\frac{H^2}{T^{2/3}}\right).
+\]
+Of the seven logarithms, three occur in the ratio estimate, two in
+the sum over square divisors and two in the sum over bands.
+
+\section{A finite Fourier approximation for small bases}\label{sec:fourier}
+
+We retain the sharp interval and the weight $2t/T^2$. The two
+trigonometric calculations needed are a periodic mean square error
+and an absolutely convergent expansion for its associated diagonal.
+
+\subsection{The one-period formulas}
+
+The continuous periodic function $B_2(z)=\{z\}^2-\{z\}+1/6$
+has mean zero. Its sine integrals vanish by the symmetry about $1/2$,
+and two integrations by parts give, for $m\ge1$,
+\[
+ \int_0^1 B_2(z)\cos(2\pi mz)\,dz
+  =-\frac1{2\pi m}\int_0^1(2z-1)\sin(2\pi mz)\,dz
+  =\frac{2}{(2\pi m)^2}.
+\]
+Hence
+\[
+ B_2(z)=\sum_{m\ge1}\frac{\cos(2\pi mz)}{\pi^2m^2}.
+\]
+For completeness, the series converges absolutely and uniformly, and
+its difference from $B_2$ is continuous with all Fourier coefficients
+zero. Convolving the difference over one period with
+\[
+ \Phi_N(v)=\frac1N\left|\sum_{j=0}^{N-1}e^{2\pi i jv}\right|^2
+\]
+gives zero by finite expansion. This kernel is nonnegative with
+integral one by orthogonality. On $\eta\le |v|\le1/2$ it is at most
+$1/(N\sin^2(\pi\eta))$ for $0<\eta<1/2$, by the geometric sum.
+Uniform continuity on $|v|<\eta$ and this bound on the remaining arc
+show that convolution tends uniformly to the difference itself.
+This proves the series identity, also at integers.
+
+Setting $z=0$ gives $\sum_{m\ge1}m^{-2}=\pi^2/6$.
+Subtracting the value at $z$ from the value at zero gives
+\begin{equation}\label{eq:F}
+ F(z)=\sum_{m\ge1}\frac{a_m(z)^2}{2},\qquad
+ a_m(z)=\frac{2\sin(\pi mz)}{\pi m},\qquad |a_m(z)|\le\frac2m .
+\end{equation}
+The tail for $m>M$ is at most $2/M$, by comparison with
+$\int_M^\infty v^{-2}\,dv$.
+
+In particular the normalization agrees with the diagonal in
+\cite[Proposition~1]{ChanII}. Indeed, at any cutoff $Z>0$,
+\[
+ 2H^2\sum_{b\le Z}\frac{\mu^2(b)}{b^3}
+       \sum_{m\ge1}\sinc^2\!\left(\frac{\pi mH}{p(b)}\right)
+  =\sum_{b\le Z}\mu^2(b)F\left(\frac{H}{p(b)}\right).
+\]
+Chan takes $Z=H^{2/3+\eta}$ in that proposition. Here $Z=Y$ gives
+$D_R$ in \eqref{eq:small}.
+
+For the sawtooth let
+\[
+ P_M^*(z)=\sum_{m=1}^M\frac{\sin(2\pi mz)}{\pi m},\qquad
+ r_M(z)=f(z)+\tfrac12-P_M^*(z).
+\]
+On $[0,1)$ one has $f(z)+1/2=1/2-z$, with square integral $1/12$.
+Integration by parts gives
+$\int_0^1(1/2-z)\sin(2\pi mz)\,dz=1/(2\pi m)$.
+The product-to-sum formula gives orthogonality of distinct sines
+and square integral $1/2$ for each. Expanding the finite square yields
+\begin{equation}\label{eq:resid}
+ \int_0^1 r_M(z)^2\,dz
+   =\frac1{12}-\sum_{m=1}^M\frac1{2\pi^2m^2}
+   =\sum_{m>M}\frac1{2\pi^2m^2}\le\frac1M .
+\end{equation}
+The definition of $r_M$ uses the actual floor value at every jump.
+
+\subsection{The sharp weighted interval}
+
+If $g$ is nonnegative of period one with integral $c$ over a period,
+its integral over an interval of length $\ell$ is at most
+$(\ell+1)c$, by splitting into full periods and a remainder.
+For $0<p_0\le T$ and any real $v$, bounding the density by $4/T$
+and changing variables gives
+\[
+ \avg{g(t/p_0+v)}\le\frac{4p_0}T
+         \left(\frac{(\sqrt2-1)T}{p_0}+1\right)c\le 8c .
+\]
+Write $\mathcal B=\{b\le Y\mid \mu^2(b)=1\}$. For $b\in\mathcal B$,
+$p(b)\le R^{123/2}\le R^{62}\le T$. Define
+\begin{align}
+ w_\lambda(t)&=\cos\bigl(2\pi\lambda(t+H/2)\bigr),\qquad
+ \lambda_{b,m}=\frac m{p(b)},\notag\\
+ P(t)&=\sum_{m=1}^{M}\sum_{b\in\mathcal B}
+         a_m\!\left(\frac H{p(b)}\right)w_{\lambda_{b,m}}(t).
+         \label{eq:poly}
+\end{align}
+The difference of the two sines at $(t+H)/p(b)$ and $t/p(b)$
+gives the summand in \eqref{eq:poly} after division by $\pi m$.
+Consequently $S-P$ is the sum over $b$ of the differences of $r_M$
+at the two endpoints. Apply the preceding periodic estimate to
+$r_M^2$ with $v=0,H/p(b)$. By \eqref{eq:resid} each endpoint has
+mean square at most $8/M$, and each difference at most $32/M$.
+By \eqref{eq:sum} and $M\ge R^{46}/2$,
+\begin{equation}\label{eq:error}
+ \ET(S-P)\le\frac{32Y^2}{M}\le64R^{36}.
+\end{equation}
+
+The weight in \eqref{eq:avg} gives $\avg{w_0}=1$. For $\lambda\ne0$,
+integration by parts bounds
+\[
+ 2\pi|\lambda|\left|\int_T^{\sqrt2 T}2t\,w_\lambda(t)\,dt\right|
+ \le 2(\sqrt2+1)T+2(\sqrt2-1)T\le 8T .
+\]
+The first term bounds the endpoint terms, and the second comes from
+differentiating $2t$. Together with $|w_\lambda|\le1$, this gives
+\begin{equation}\label{eq:weight}
+ |\avg{w_\lambda}|
+   \le8\min\left(1,\frac1{T|\lambda|}\right)\qquad(\lambda\ne0).
+\end{equation}
+In the square of \eqref{eq:poly}, each product is
+$(w_{\lambda-\nu}+w_{\lambda+\nu})/2$.
+All sum frequencies satisfy $\lambda+\nu\ge R^{-62}$.
+We next count the small nonzero differences.
+
+\section{Spacing with multiplicities}\label{sec:spacing}
+
+For $b,d\in\mathcal B$ and $m,n\ge1$ we have
+\begin{equation}\label{eq:inject}
+ \lambda_{b,m}=\lambda_{d,n}
+ \quad\Longleftrightarrow\quad (b,m)=(d,n) .
+\end{equation}
+Indeed equality gives $m^2d^3=n^2b^3$. Reducing prime exponents
+modulo two forces $b=d$ by squarefreeness, and positivity gives $m=n$.
+For near equality we need to count unreduced fractions.
+
+\begin{lemma}\label{lem:pack}
+Let $\mathcal P$ be a finite set of positive integer pairs $(b,d)$
+with $b\le Y$, $\ell\le d/b\le v$ and $\gcd(b,d)\le G$,
+where $\ell\le v$ and $G\ge0$. Then
+\begin{equation}\label{eq:pack}
+ \#\mathcal P\le Y^2(v-\ell)+G .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign the positive integer
+\[
+ \left\lfloor Y^2(d/b-\ell)\right\rfloor+\gcd(b,d).
+\]
+If $d/b<e/c$ for two pairs $(b,d),(c,e)$, then $be-cd$ is a
+positive multiple of $\gcd(b,d)$. Hence
+\[
+ Y^2(e/c-d/b)=\frac{Y^2}{bc}(be-cd)\ge\gcd(b,d).
+\]
+The floor for the second pair is already at least the integer assigned
+to the first. Adding the second gcd gives strict inequality. At equal
+slopes, the reduced numerator and denominator are fixed, so the gcd
+determines the pair. This proves injectivity, and all the integers
+assigned are at most $Y^2(v-\ell)+G$.
+\end{proof}
+
+\begin{lemma}\label{lem:spacing}
+Assume $R\ge2$, $T\ge R^{120}$ and $1\le m,n\le M$.
+With $z_{b,d}=T|\lambda_{b,m}-\lambda_{d,n}|$ one has
+\begin{equation}\label{eq:spacing}
+ \sum_{\substack{b,d\in\mathcal B\\(b,m)\ne(d,n)}}
+        \min(1,1/z_{b,d})\le1320 R^{39}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $u\ge1$. For a pair in this sum with $z_{b,d}\le u$, put
+$g=\gcd(b,d)$ and $\Delta=|\lambda_{b,m}-\lambda_{d,n}|$.
+The nonzero integer $m^2d^3-n^2b^3$ is divisible by $g^3$.
+Factoring the difference of squares gives
+\begin{align*}
+ g^3&\le |m^2d^3-n^2b^3|\\
+    &=\Delta\bigl(mp(b)d^3+np(d)b^3\bigr)
+      \le \frac{u}{R^{120}}\,2R^{46+62+123}
+       =2uR^{111}.
+\end{align*}
+In particular $g\le2uR^{37}$. To locate the slope, take
+$a=(n/m)^{1/3}$ and $y=\sqrt{d/b}$. We have $ma\ge1$ because
+$(ma)^3=m^2n$. Thus $y+a\le m(y^2+ay+a^2)$, giving
+\[
+ |d/b-a^2|=|y-a|(y+a)
+       \le |my^3-n|=p(d)\Delta\le u/R^{58}.
+\]
+Apply Lemma~\ref{lem:pack} with interval width $2u/R^{58}$.
+By \eqref{eq:pack}, the number $N(u)$ of such pairs satisfies
+\begin{equation}\label{eq:near}
+ N(u)\le2uR^{82-58}+2uR^{37}\le4uR^{37}.
+\end{equation}
+The estimate \eqref{eq:near} counts all pairs on each rational ray.
+
+Split at $z_{b,d}\le1$, at $2^j<z_{b,d}\le2^{j+1}$ for
+$0\le j<k$, and at $z_{b,d}>2^k$. There are at most $R^{82}$
+pairs altogether. For any integer $k\ge1$ the left side of
+\eqref{eq:spacing} is at most
+\[
+ N(1)+\sum_{j=0}^{k-1}2^{-j}N(2^{j+1})+2^{-k}R^{82}
+      \le 4R^{37}(1+2k)+2^{-k}R^{82}.
+\]
+Take $k=82\lceil R\rceil$. Then $2^k\ge R^{82}$ since
+$2^{\lceil R\rceil}\ge R$, and $k\le164R$. The bound becomes
+at most $1316R^{38}+1\le1320R^{39}$.
+\end{proof}
+
+\subsection{Summing the Fourier products}
+
+In the expansion of $\ET(P)$ the contribution of the zero difference
+frequencies, by \eqref{eq:inject}, is
+\[
+ D_{R,M}=\sum_{b\in\mathcal B}\sum_{m=1}^M
+                    \frac12a_m(H/p(b))^2 .
+\]
+The factor $1/2$ comes from the cosine product, and $\avg{w_0}=1$.
+By \eqref{eq:F}, $0\le D_R-D_{R,M}\le2Y/M\le4R^{39}$.
+For each fixed $m,n$, the contribution from the other difference
+frequencies is bounded, in absolute value, by
+$16\cdot1320 R^{39}/(mn)$, using \eqref{eq:weight},
+Lemma~\ref{lem:spacing} and $|a_m|\le2/m$. Sum frequencies contribute
+at most $16R^{82}R^{-58}/(mn)$ including the terms with
+$(b,m)=(d,n)$, since $T(\lambda_{b,m}+\lambda_{d,n})\ge R^{58}$.
+Consequently, for an absolute $C_0>0$,
+\begin{equation}\label{eq:poly-error}
+ |\ET(P)-D_{R,M}|\le C_0 R^{39}(1+46\log R)^2 ,
+\end{equation}
+since $\sum_{m\le M}1/m\le1+\log M\le1+46\log R$.
+
+Finally use \eqref{eq:perturb} with $g=P$, $u=S-P$ and
+$\delta=R^{-2}$. Writing $E=|\ET(P)-D_R|$ and using
+$0\le D_R\le Y$, we obtain from \eqref{eq:error} and \eqref{eq:poly-error}
+\begin{align*}
+ |\ET(S)-D_R|
+ &\le E+R^{-2}(D_R+E)+(1+R^2)64R^{36}\\
+ &\le 2E+129R^{39}
+ \le \bigl(2C_0(1+46\log R)^2+137\bigr)R^{39}.
+\end{align*}
+This proves \eqref{eq:small} uniformly for all $T\ge R^{120}$.
+
+\section{The limiting diagonal}\label{sec:diag}
+
+Since $H=R^{60}$, the argument $H/p(b)$ is $(b/R^{40})^{-3/2}$.
+For $v>0$ put
+\[
+ \psi(v)=F(v^{-3/2}),\qquad E_0(v)=\min(1,v^{-3/2}).
+\]
+The function $F$ is continuous even at integers, since its limits
+from both sides there equal zero. Thus $\psi$ is continuous on
+$(0,\infty)$. It need not have a limit at zero, but
+$0\le\psi(v)\le E_0(v)$, since $F(y)\le\min(1,y)$ for $y\ge0$.
+The decreasing majorant $E_0$ has integral $3$.
+
+\subsection{Square divisors and a moving mesh}
+
+In the finite sum defining $D_R$ in \eqref{eq:small}, expand
+$\mu^2(b)$ by \eqref{eq:mobius}.
+For each $d\ge1$ put $s_d=R^{40}/d^2$. We obtain the exact formula
+\begin{equation}\label{eq:mesh}
+ \frac{D_R}{R^{40}}=
+    \sum_{d\ge1}\frac{\mu(d)}{d^2}
+       \left(\frac1{s_d}\sum_{1\le n\le\lfloor Rs_d\rfloor}
+                \psi(n/s_d)\right).
+\end{equation}
+Indeed $b=d^2 n$ has $b/R^{40}=n/s_d$, and
+$\lfloor Rs_d\rfloor=\lfloor\lfloor R^{41}\rfloor/d^2\rfloor$.
+Terms with $d^2>R^{41}$ have empty inner sum.
+
+The expression in parentheses in \eqref{eq:mesh} is the integral
+over $(0,\infty)$ of the following function at $s=s_d$,
+\[
+ G_{s,R}(v)=
+ \begin{cases}
+   \psi(\lceil sv\rceil/s),& \lceil sv\rceil\le Rs,\\
+   0,&\lceil sv\rceil>Rs .
+ \end{cases}
+\]
+Each retained cell $((n-1)/s,n/s]$ has length $1/s$ and uses
+its right endpoint. Since $v\le\lceil sv\rceil/s<v+1/s$,
+$0\le G_{s,R}(v)\le E_0(v)$ for every $s,R>0$. For fixed $d$,
+$s_d\to\infty$ as $R\to\infty$. For fixed $v>0$ the right endpoint
+then tends to $v$ and is eventually at most $R$. Dominated convergence
+gives the limit $\int_0^\infty\psi(v)\,dv$ for the inner expression.
+Its absolute value is always at most $3$, so $3/d^2$ dominates the
+absolute value of the entire $d$-th summand. A second application of
+dominated convergence, now to the series, and \eqref{eq:mobius} yield
+\begin{equation}\label{eq:density}
+ \lim_{R\to\infty}\frac{D_R}{R^{40}}
+   =\frac1{\zeta(2)}\int_0^\infty F(v^{-3/2})\,dv .
+\end{equation}
+
+\subsection{Evaluation of the integral}
+
+The terms in \eqref{eq:F} are nonnegative. Tonelli's theorem permits
+integration term by term. In the term of index $m$ make the decreasing
+substitution $u=mv^{-3/2}$, so $v=m^{2/3}u^{-2/3}$ and
+$|dv|=(2/3)m^{2/3}u^{-5/3}\,du$. This gives
+\begin{align*}
+ \int_0^\infty 2\left(\frac{\sin(\pi m v^{-3/2})}{\pi m}\right)^2\,dv
+   &=\frac{4}{3m^{4/3}}\int_0^\infty
+           \left(\frac{\sin(\pi u)}{\pi}\right)^2u^{-5/3}\,du\\
+   &=\frac{4}{3m^{4/3}}\int_0^\infty
+                  \sinc^2(\pi u)\,u^{1/3}\,du .
+\end{align*}
+Summing $m^{-4/3}$ gives $\zeta(4/3)$. Together with the factor
+$1/\zeta(2)$ from \eqref{eq:density}, the result is exactly
+\eqref{eq:constant}, proving \eqref{eq:diag}.
+
+\section{Uniformity and completion of the proof}\label{sec:finish}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $\varepsilon>0$. For $X>1$ the range in \eqref{eq:main}
+is empty when $\varepsilon>1/8$ and contains a single value of $H$
+when $\varepsilon=1/8$. Whenever the inequalities hold,
+\[
+ R\ge X^{\varepsilon/60},\qquad
+ R^{120}=H^2\le T X^{-2\varepsilon},\qquad
+ R^{40}=H^{2/3}.
+\]
+Thus a single lower threshold on $X$ ensures $R\ge2$ and
+$T\ge R^{120}$ for every admissible $H$. By \eqref{eq:small} and
+\eqref{eq:diag},
+\[
+ \frac{\ET(S)}{R^{40}}=
+   \frac{D_R}{R^{40}}+O\left(\frac{(1+\log R)^2}{R}\right)
+   \longrightarrow\VV .
+\]
+This limit is uniform because the error bound and the diagonal
+depend only on $R$, whose lower bound tends to infinity. For the
+remaining terms, \eqref{eq:large} gives
+\begin{align}
+ \frac{\ET(U)}{R^{40}}
+ &\ll\Lambda^7\left(R^{-1/2}+\left(\frac{H^2}{T}\right)^{2/3}\right)
+       \notag\\
+ &\ll\log^7(2X)\bigl(X^{-\varepsilon/120}+X^{-4\varepsilon/3}\bigr)
+   \longrightarrow0 .\label{eq:absorb}
+\end{align}
+Both powers absorb the logarithms. For example, with $v=\log X$,
+the bound $e^{cv}\ge (cv)^8/8!$ suffices for any fixed $c>0$.
+The first power in \eqref{eq:absorb} uses the lower endpoint of the
+range and the second uses the upper endpoint.
+
+To include the mixed term, fix $\delta>0$ and put
+$\alpha=\min(1,\delta/5)$, $D=\VV R^{40}>0$. For all sufficiently
+large $X$ the preceding bounds give simultaneously for every such $H$
+\[
+ |\ET(S)-D|\le\alpha D,\qquad
+ \ET(U)\le\frac{\alpha D}{1+1/\alpha}.
+\]
+In particular $\ET(S)\le2D$. Using \eqref{eq:root},
+\eqref{eq:split} and \eqref{eq:perturb}, we obtain
+\[
+ |\mathcal W(X,H)-D|
+ \le |\ET(S)-D|+\alpha\ET(S)+(1+1/\alpha)\ET(U)
+ \le4\alpha D<\delta D .
+\]
+This proves the stated uniform asymptotic.
+\end{proof}
+
+\section*{Formal statement}
+
+The Lean 4.36.0 and Mathlib development states Theorem~\ref{th:main}
+as \lean{Chan.solution} and positivity of \eqref{eq:constant} as
+\lean{Chan.constant_positive}. The count in the statement uses the
+prime-square divisibility test on $1\le n\le\lfloor x\rfloor$.
+At the real arguments $s>1$ occurring there, the real part of the
+Riemann zeta function equals the sum of the real Dirichlet series.
+The integral uses $(X,2X]$, which changes the average on $[X,2X]$
+only on a null set. The covariance estimate used in the formal
+argument is the single-grid bound following Lemma~\ref{lem:cov}.
+
+\section*{Contributions}
+
+The research was organized and coordinated by humans. The mathematical
+arguments, Lean formalization and drafts in both languages were
+developed primarily by AI systems.
+
+\begin{thebibliography}{9}
+
+\bibitem{BG}
+P.~T. Bateman and E. Grosswald,
+On a theorem of Erd\H{o}s and Szekeres,
+\emph{Illinois J. Math.} \textbf{2} (1958), 88--98.
+
+\bibitem{ChanI}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals,
+\href{https://arxiv.org/abs/2205.12108v2}{arXiv:2205.12108v2} (2023).
+\href{https://doi.org/10.1215/00192082-10972707}{doi:10.1215/00192082-10972707}.
+
+\bibitem{ChanII}
+T.~H. Chan,
+Variance of squarefull numbers in short intervals II,
+\href{https://arxiv.org/abs/2311.13463v1}{arXiv:2311.13463v1} (2023).
+\href{https://doi.org/10.1307/mmj/20236481}{doi:10.1307/mmj/20236481}.
+
+\bibitem{GMRR}
+O. Gorodetsky, K. Matom\"aki, M. Radziwi\l\l{} and B. Rodgers,
+On the variance of squarefree integers in short intervals and arithmetic
+progressions, \emph{Geom. Funct. Anal.} \textbf{31} (2021), 111--149.
+
+\bibitem{MW}
+Y. Meemark and W. Wongcharoenbhorn,
+Variance of square-full integers in short intervals and arithmetic progressions,
+\href{https://arxiv.org/abs/2504.14511v2}{arXiv:2504.14511v2} (2025).
+
+\bibitem{SA}
+A. Sankaranarayanan and P. Akhilesh,
+On the counting function of square-full numbers,
+\href{https://arxiv.org/abs/2609.02327v2}{arXiv:2609.02327v2} (2026).
+
+\bibitem{Trifonov}
+O. Trifonov,
+Lattice points close to a smooth curve and squarefull numbers in short intervals. II,
+\href{https://arxiv.org/abs/2609.17715v1}{arXiv:2609.17715v1} (2026).
+
+\end{thebibliography}
+\end{document}
